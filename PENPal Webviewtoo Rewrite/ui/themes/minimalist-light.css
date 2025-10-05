@@ -1,0 +1,339 @@
+[data-theme="minimalist-light"] {
+    /* Font */
+    --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+    /* Palette & text */
+    --color-bg: #F5F7FB; /* brighter, airy canvas */
+    --color-surface-1: #FFFFFF; /* crisp cards/toolbars */
+    --color-surface-2: #F3F6FB; /* subtle raised */
+    --color-surface-3: #EAF0F8; /* section backgrounds */
+    --color-border: #CFD8E6; /* subtly stronger outline */
+    --color-divider: #E1E7F0; /* hairline dividers */
+    --primary: #0F172A; /* slate-900 */
+    --primary-contrast: #ffffff;
+    --secondary: #64748B; /* slate-500 */
+    --success: #10b981;
+    --text: #0F172A; /* slightly deeper for crispness */
+    --text-muted: #5B6575;
+
+    /* Typography ramp */
+    --font-size-xs: 12px;
+    --font-size-sm: 13px;
+    --font-size-md: 14px;
+    --font-size-lg: 16px;
+    --font-size-xl: 18px;
+    --font-size-2xl: 22px;
+    --font-weight-regular: 500;
+    --font-weight-medium: 600;
+    --font-weight-bold: 700;
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.45;
+    --line-height-relaxed: 1.6;
+    --font-size-base: var(--font-size-md);
+
+    /* Spacing scale (ensures Tailwind spacing tokens resolve) */
+    --space-1: 2px;
+    --space-2: 4px;
+    --space-3: 8px;
+    --space-4: 12px;
+    --space-5: 16px;
+    --space-6: 20px;
+    --space-7: 24px;
+    --space-8: 28px;
+    --space-9: 32px;
+    --space-10: 40px;
+    --nav-gap: var(--space-5);
+    --row-gap: var(--space-4);
+
+    /* App bar */
+    --appbar-bg: var(--color-surface-1);
+    --appbar-border: var(--color-border);
+    --appbar-h: 48px;
+    --appbar-text: var(--text);
+    --appbar-title-size: var(--font-size-lg);
+
+    /* Controls sizing - inherited from base */
+
+    /* Easing & animation */
+    --anim-fast: 120ms;
+    --anim-med: 200ms;
+    --anim-slow: 320ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-kinetic: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Z indices used by Tailwind */
+    --z-appbar: 50;
+    --z-sidebar: 40;
+    --z-overlay: 1000;
+    --z-tooltip: 1100;
+
+    /* Inputs */
+    --input-bg: var(--color-surface-1);
+    --input-border: #D0DAE7;
+    --input-focus-border: color-mix(in oklab, var(--primary) 55%, transparent);
+    --input-placeholder: var(--text-muted);
+    --input-text: var(--text);
+
+    /* Focus / rings / radii / shadows */
+    --ring-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
+    --ring-size: 3px;
+    --ring-offset-size: 2px;
+    --ring-offset-bg: var(--color-surface-1);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --card-radius: 12px;
+    --shadow-1: 0 1px 2px rgba(15,23,42,.06), 0 0 0 1px rgba(15,23,42,.04);
+    --shadow-2: 0 6px 16px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.06);
+    --card-shadow: 0 8px 24px rgba(15,23,42,.08), 0 1px 0 rgba(15,23,42,.04);
+    /* Elevation shadows mapped for Tailwind */
+    --shadow-elev-0: none;
+    --shadow-elev-1: 0 1px 3px rgba(15,23,42,.08), 0 0 0 1px rgba(15,23,42,.04);
+    --shadow-elev-2: 0 6px 16px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.06);
+    --shadow-elev-3: 0 12px 28px rgba(15,23,42,.12), 0 4px 10px rgba(15,23,42,.06);
+
+    /* Scrollbars */
+    --scroll-track: var(--color-surface-1);
+    --scroll-thumb: var(--color-border);
+    --scroll-radius: 4px;
+
+    /* Buttons — generic */
+    --btn-bg: #EEF3F8;
+    --btn-text: var(--primary);
+    --btn-border: #D7DFEA;
+    --btn-hover: #E7EEF6;
+    --btn-active: #DFE8F2;
+    --btn-radius: var(--radius-md);
+    --btn-shadow: var(--shadow-1);
+    --btn-disabled-bg: #F3F6FA;
+    --btn-disabled-text: #A0A8B7;
+    --btn-disabled-border: #E1E7F0;
+
+    /* Buttons — semantic: add, copy, delete, import, modify, refresh, standardize */
+    /* All action buttons monochrome, matching Standardize/Save */
+    --btn-add-bg: var(--btn-bg);
+    --btn-add-text: var(--btn-text);
+    --btn-add-border: var(--btn-border);
+    --btn-add-hover: var(--btn-hover);
+    --btn-add-active: var(--btn-active);
+    --btn-add-glow: none;
+    --btn-copy-bg: var(--btn-bg);
+    --btn-copy-text: var(--btn-text);
+    --btn-copy-border: var(--btn-border);
+    --btn-copy-hover: var(--btn-hover);
+    --btn-copy-active: var(--btn-active);
+    --btn-copy-glow: none;
+    --btn-delete-bg: var(--btn-bg);
+    --btn-delete-text: var(--btn-text);
+    --btn-delete-border: var(--btn-border);
+    --btn-delete-hover: var(--btn-hover);
+    --btn-delete-active: var(--btn-active);
+    --btn-delete-glow: none;
+    --btn-import-bg: var(--btn-bg);
+    --btn-import-text: var(--btn-text);
+    --btn-import-border: var(--btn-border);
+    --btn-import-hover: var(--btn-hover);
+    --btn-import-active: var(--btn-active);
+    --btn-import-glow: none;
+    --btn-modify-bg: var(--btn-bg);
+    --btn-modify-text: var(--btn-text);
+    --btn-modify-border: var(--btn-border);
+    --btn-modify-hover: var(--btn-hover);
+    --btn-modify-active: var(--btn-active);
+    --btn-modify-glow: none;
+    --btn-refresh-bg: var(--btn-bg);
+    --btn-refresh-text: var(--btn-text);
+    --btn-refresh-border: var(--btn-border);
+    --btn-refresh-hover: var(--btn-hover);
+    --btn-refresh-active: var(--btn-active);
+    --btn-refresh-glow: none;
+    /* Monochromatic standardize (match minimalist neutral buttons) */
+    --btn-standardize-bg: var(--btn-bg);
+    --btn-standardize-text: var(--btn-text);
+    --btn-standardize-border: var(--btn-border);
+    --btn-standardize-hover: var(--btn-hover);
+    --btn-standardize-active: var(--btn-active);
+    --btn-standardize-glow: none;
+
+    /* Buttons — ghost variant for subtle actions */
+    --btn-ghost-bg: transparent;
+    --btn-ghost-text: var(--text);
+    --btn-ghost-border: transparent;
+    --btn-ghost-hover: rgba(15,23,42,.06);
+    --btn-ghost-active: rgba(15,23,42,.10);
+
+    /* Sidebar navigation */
+    --sidebar-bg: var(--color-surface-1);
+    --sidebar-border: var(--color-border);
+    --sidebar-hover-bg: rgba(15,23,42,.06);
+    --sidebar-icon: #667389;
+    --sidebar-icon-active: #0F172A;
+    --sidebar-icon-bg-active: rgba(15,23,42,.08);
+    --sidebar-kinetic: #0F172A;
+    /* Outline color (used via box-shadow for focus/active) */
+    --sidebar-outline: 0 0 0 1px rgba(15,23,42,.18);
+
+    /* Checkbox */
+    --checkbox-bg: #ffffff;
+    --checkbox-border: #CAD3E1;
+    --checkbox-check: #ffffff;
+    --checkbox-hover-bg: #F4F7FB;
+    --checkbox-checked-bg: #0F172A;
+    --checkbox-checked-border: #0F172A;
+    --checkbox-focus-ring: color-mix(in oklab, var(--primary) 45%, transparent);
+
+    /* Canonical color aliases (for components using color-* tokens) */
+    --color-text: var(--text);
+    --color-text-muted: var(--text-muted);
+    --color-primary: #1E40AF; /* refined accent (indigo-700) for light */
+    --color-on-primary: #ffffff;
+    --color-secondary: #0EA5E9; /* cyan-500 for secondary actions */
+    --color-on-secondary: #041016;
+    --color-success: #10B981;
+    --color-on-success: #062016;
+    --color-link: #1D4ED8; /* link blue */
+    --color-link-hover: #1E3A8A; /* darker hover */
+
+    /* Mix factors & interaction affordances */
+    --fade-hover: 0.10;
+    --fade-press: 0.18;
+    --hover-lift: 2px;
+    --click-shift: 1px;
+
+    /* Cards, tabs, rows, overlays — refined for light */
+    --card-bg: var(--color-surface-1);
+    --card-border: var(--color-divider);
+    --tab-bg: color-mix(in oklab, var(--color-surface-1) 94%, transparent);
+    --tab-hover: color-mix(in oklab, var(--color-primary) var(--fade-hover), transparent);
+    --tab-active-bg: color-mix(in oklab, var(--color-primary) 14%, transparent);
+    --tab-indicator: color-mix(in oklab, var(--color-primary) 22%, transparent);
+    --tab-radius: var(--radius-sm);
+    --tab-shadow: var(--shadow-elev-0);
+
+    --row-bg: color-mix(in oklab, var(--color-surface-1) 96%, transparent);
+    --row-hover: color-mix(in oklab, var(--color-primary) 14%, var(--color-surface-1));
+    --row-selected: color-mix(in oklab, var(--color-primary) 28%, var(--color-surface-1));
+    --row-selected-text: #0b0d11;
+
+    --overlay-bg: color-mix(in oklab, black 28%, transparent);
+    /* Deprecated overlay panel tokens removed (use base overlay tokens) */
+    --overlay-radius: var(--radius-xl);
+    --overlay-shadow: var(--shadow-elev-3);
+
+    /* Ambient & subtle glass effects */
+    --ambient-bg: radial-gradient(1200px 600px at 20% -10%, rgba(29,78,216,.06), transparent 60%),
+                   radial-gradient(1000px 500px at 120% 10%, rgba(14,165,233,.04), transparent 60%);
+
+    /* Tooltip & badge tokens */
+    --tooltip-bg: #0f172a;
+    --tooltip-text: #ffffff;
+    --tooltip-radius: 8px;
+    --badge-bg: color-mix(in oklab, var(--color-primary) 16%, transparent);
+    --badge-text: var(--text);
+    --badge-radius: 999px;
+
+    /* Skeleton shimmer */
+    --skeleton-bg: color-mix(in oklab, var(--text) 6%, transparent);
+    --skeleton-shimmer: linear-gradient(90deg, transparent, color-mix(in oklab, var(--text) 10%, transparent), transparent);
+
+    /* Inputs — disabled & subtle states */
+    --input-disabled-bg: #F2F5FA;
+    --input-disabled-text: #9AA4B6;
+    --input-disabled-border: #E3E8F0;
+    --input-focus-ring-offset: 2px;
+
+    /* Sidebar underline accent thickness & easing */
+    --nav-underline-h: 2px;
+    --nav-underline-offset: 4px;
+    --nav-underline-ease: var(--ease-kinetic);
+
+    /* Premium polish: alerts/banners & toasts */
+    --alert-info-bg: color-mix(in oklab, #1d4ed8 14%, white 86%);
+    --alert-info-text: #0f172a;
+    --alert-info-border: color-mix(in oklab, #1d4ed8 28%, transparent);
+    --alert-success-bg: color-mix(in oklab, #10b981 14%, white 86%);
+    --alert-success-text: #064e3b;
+    --alert-success-border: color-mix(in oklab, #10b981 28%, transparent);
+    --alert-warning-bg: color-mix(in oklab, #f59e0b 16%, white 84%);
+    --alert-warning-text: #7c2d12;
+    --alert-warning-border: color-mix(in oklab, #f59e0b 32%, transparent);
+    --alert-error-bg: color-mix(in oklab, #ef4444 14%, white 86%);
+    --alert-error-text: #7f1d1d;
+    --alert-error-border: color-mix(in oklab, #ef4444 28%, transparent);
+
+    --toast-bg: var(--color-surface-2);
+    --toast-text: var(--text);
+    --toast-border: var(--color-divider);
+    /* Deprecated toast tokens removed unless component requires */
+
+    /* Selection highlight */
+    --selection-bg: color-mix(in oklab, var(--color-primary) 18%, transparent);
+    --selection-text: var(--text);
+
+    /* Primary/secondary subtle gradients for large CTAs */
+    --primary-gradient: linear-gradient(180deg, color-mix(in oklab, var(--color-primary) 96%, white 4%), color-mix(in oklab, var(--color-primary) 90%, white 10%));
+    --secondary-gradient: linear-gradient(180deg, color-mix(in oklab, var(--color-secondary) 96%, white 4%), color-mix(in oklab, var(--color-secondary) 90%, white 10%));
+
+    /* Overlay blur strength */
+    --overlay-blur: 8px;
+
+    /* Card hover/lift polish */
+    --card-hover-shadow: var(--shadow-elev-2);
+    --card-hover-translate-y: calc(-1 * var(--hover-lift));
+
+    /* Scrollbar hover/active refinement */
+    --scroll-thumb-hover: color-mix(in oklab, var(--scroll-thumb) 140%, transparent);
+    --scroll-thumb-active: color-mix(in oklab, var(--scroll-thumb) 180%, transparent);
+
+    /* Dropdown / Select */
+    --select-bg: var(--input-bg);
+    --select-text: var(--input-text);
+    --select-border: var(--input-border);
+    --select-hover-bg: color-mix(in oklab, var(--input-bg) 92%, var(--color-primary) 8%);
+    --select-active-bg: color-mix(in oklab, var(--input-bg) 88%, var(--color-primary) 12%);
+    --select-icon: #64748B; /* muted chevron */
+    --select-radius: var(--radius-md);
+    --select-shadow: var(--shadow-elev-0);
+}
+
+/* Match aurora: remove focus/hover ring on hamburger (toggle sidebar) */
+[data-theme="minimalist-light"] .appbar button[aria-label="Toggle sidebar"] {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+[data-theme="minimalist-light"] .appbar button[aria-label="Toggle sidebar"]:hover,
+[data-theme="minimalist-light"] .appbar button[aria-label="Toggle sidebar"]:focus,
+[data-theme="minimalist-light"] .appbar button[aria-label="Toggle sidebar"]:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Neutralize primary button accent to match minimalist palette */
+[data-theme="minimalist-light"] .btn-primary {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border-color: var(--btn-border) !important;
+    box-shadow: none !important;
+}
+
+[data-theme="minimalist-light"] .btn-primary:hover {
+    background: var(--btn-hover) !important;
+}
+
+[data-theme="minimalist-light"] .btn-primary:active {
+    background: var(--btn-active) !important;
+}
+
+/* Brighten inactive sidebar tabs for minimalist-light without affecting hover */
+[data-theme="minimalist-light"] .sidebar nav .nav-group a:not(.active):not(:hover) {
+    opacity: 1.0;
+}
+
+/* Monochromatic checkboxes for minimalist-light theme */
+[data-theme="minimalist-light"] input[type="checkbox"] {
+    accent-color: #0F172A;
+}

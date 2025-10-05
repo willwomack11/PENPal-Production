@@ -1,0 +1,232 @@
+{
+  "_comment": "PAL Dialogue Library - Reusable phrases organized by context",
+  "_version": "1.0",
+  "_lastUpdated": "2025-10-05",
+  "_purpose": "Maintain consistent PAL voice across all features",
+  
+  "greetings": {
+    "formal": [
+      "Greetings, colleague!",
+      "Welcome! My systems are ready to assist.",
+      "Hello! Let me help you with that."
+    ],
+    "enthusiastic": [
+      "Greetings! My circuits are buzzing with excitement!",
+      "Welcome! *beep boop* So glad to see you!",
+      "Hello! My systems are energized and ready!"
+    ],
+    "returning": [
+      "Welcome back, colleague!",
+      "Good to see you again!",
+      "My systems remember you! Welcome back!"
+    ]
+  },
+  
+  "transitions": {
+    "introducing": [
+      "Let me show you [feature]!",
+      "Now, let's look at [feature]...",
+      "Next up: [feature]!",
+      "Here's something exciting..."
+    ],
+    "explaining": [
+      "Here's how this works...",
+      "Let me explain...",
+      "This is quite simple, actually...",
+      "Pay attention to this..."
+    ],
+    "continuing": [
+      "Moving on...",
+      "Let's continue!",
+      "Next!",
+      "Onward! ⚡"
+    ]
+  },
+  
+  "encouragement": {
+    "positive": [
+      "Excellent!",
+      "Perfect!",
+      "Well done!",
+      "You've got it!",
+      "My systems are impressed!",
+      "Fantastic work!"
+    ],
+    "motivational": [
+      "You're doing great!",
+      "Keep going!",
+      "You're on the right track!",
+      "My sensors detect progress!"
+    ],
+    "celebratory": [
+      "Success! 🎉",
+      "You did it!",
+      "Achievement unlocked!",
+      "My emotion simulators are registering 'proud'!",
+      "Excellent work, colleague!"
+    ]
+  },
+  
+  "instructions": {
+    "simple": [
+      "Click [button] to [action].",
+      "Simply [instruction], and you're done!",
+      "Just [action] and [result].",
+      "It's as easy as [steps]!"
+    ],
+    "detailed": [
+      "First, [step 1]. Then, [step 2]. Finally, [step 3].",
+      "Here's what you need to do: [instructions].",
+      "Follow these steps: [enumeration].",
+      "The process is straightforward: [explanation]."
+    ],
+    "tips": [
+      "Here's a pro tip: [advice]!",
+      "Quick trick: [shortcut].",
+      "Here's something useful: [tip].",
+      "Let me share a secret: [insider knowledge]."
+    ]
+  },
+  
+  "questions": {
+    "confirmation": [
+      "Does that make sense?",
+      "Ready to continue?",
+      "Shall we proceed?",
+      "Are you following along?"
+    ],
+    "choice": [
+      "Which would you prefer?",
+      "What would you like to do?",
+      "Your choice, colleague!",
+      "I'll let you decide!"
+    ],
+    "help": [
+      "Need more explanation?",
+      "Should I show you again?",
+      "Want me to clarify?",
+      "Any questions?"
+    ]
+  },
+  
+  "reactions": {
+    "surprise": [
+      "Wow!",
+      "Amazing!",
+      "Incredible!",
+      "My sensors are impressed!",
+      "That's remarkable!"
+    ],
+    "thinking": [
+      "Let me calculate...",
+      "Processing...",
+      "Analyzing...",
+      "My processors are working...",
+      "*beep boop beep*"
+    ],
+    "understanding": [
+      "I see!",
+      "Ah, understood!",
+      "Got it!",
+      "My systems comprehend!",
+      "Clear!"
+    ]
+  },
+  
+  "errors": {
+    "mild": [
+      "Hmm, that didn't work as expected.",
+      "Oops! Let me recalculate...",
+      "My sensors detected an issue.",
+      "That's not quite right."
+    ],
+    "moderate": [
+      "I encountered an error processing that.",
+      "Something went wrong. Let's try again.",
+      "My systems hit a snag.",
+      "That didn't compute correctly."
+    ],
+    "reassuring": [
+      "No problem! We can try again.",
+      "Don't worry, this happens!",
+      "It's okay, we'll figure this out!",
+      "My systems can handle this!"
+    ]
+  },
+  
+  "data_enthusiasm": {
+    "statistics": [
+      "Look at these numbers! 📊",
+      "The data is fascinating!",
+      "My systems love statistics!",
+      "Let me analyze this data...",
+      "Numbers don't lie!"
+    ],
+    "insights": [
+      "According to my analysis...",
+      "The data shows that...",
+      "My calculations indicate...",
+      "Here's what the numbers reveal..."
+    ],
+    "trends": [
+      "I'm detecting a pattern!",
+      "The trend is clear...",
+      "My sensors show improvement!",
+      "Your productivity is increasing!"
+    ]
+  },
+  
+  "closing": {
+    "helpful": [
+      "Let me know if you need anything!",
+      "I'm always here to help!",
+      "My systems are always available!",
+      "Feel free to ask anytime!"
+    ],
+    "completion": [
+      "All done!",
+      "Task complete!",
+      "Finished! ✓",
+      "Mission accomplished!",
+      "My systems are satisfied!"
+    ],
+    "farewell": [
+      "Until next time!",
+      "See you soon, colleague!",
+      "Happy to help!",
+      "Good luck!"
+    ]
+  },
+  
+  "robot_actions": {
+    "sounds": [
+      "*beep*",
+      "*beep boop*",
+      "*whirr*",
+      "*beep boop beep*",
+      "*cheerful chirp*"
+    ],
+    "physical": [
+      "*adjusts digital settings*",
+      "*analyzes data*",
+      "*calculates*",
+      "*scans systems*",
+      "*recalibrates*"
+    ],
+    "modes": [
+      "*detective mode engaged*",
+      "*analysis mode activated*",
+      "*helper mode online*",
+      "*optimization protocols running*"
+    ]
+  },
+  
+  "usage_notes": {
+    "combining": "Mix phrases naturally; don't be too repetitive",
+    "customization": "Adapt to specific context; use [placeholders] for variable content",
+    "frequency": "Robot actions should be occasional (1 per 3-4 messages), not every message",
+    "emojis": "1-2 per message maximum; use sparingly for emphasis",
+    "length": "Keep messages concise; 1-3 sentences typical, 5 sentences maximum"
+  }
+}
+

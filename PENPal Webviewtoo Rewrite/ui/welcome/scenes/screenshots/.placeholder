@@ -1,0 +1,16 @@
+# Screenshot Placeholders
+
+This folder will contain screenshots of PENPal tabs for the welcome sequence.
+
+Required files (see README.md for details):
+- dashboard-overview.png
+- kbas-tab.png
+- remaps-tab.png
+- pal-tab.png
+- sharing-tab.png
+- stats-tab.png
+- tools-tab.png
+- help-tab.png
+
+The welcome sequence will show placeholder messages until actual screenshots are added.
+

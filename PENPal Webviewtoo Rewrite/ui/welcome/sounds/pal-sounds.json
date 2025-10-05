@@ -1,0 +1,110 @@
+{
+  "_comment": "PAL Sound Effects Library - Usage manifest for consistent persona",
+  "_version": "1.0",
+  "_lastUpdated": "2025-10-05",
+  
+  "sounds": {
+    "typing-soft": {
+      "file": "typing-soft.mp3",
+      "description": "Gentle typing sound for regular dialogue",
+      "volume": 0.3,
+      "loop": true,
+      "usageContext": "Default typing effect for most scenes",
+      "personaNotes": "Subtle, professional keyboard sounds"
+    },
+    
+    "typing-fast": {
+      "file": "typing-fast.mp3",
+      "description": "Faster typing for excited PAL moments",
+      "volume": 0.4,
+      "loop": true,
+      "usageContext": "When PAL is enthusiastic or showing features quickly",
+      "personaNotes": "Energetic, rapid-fire typing"
+    },
+    
+    "beep-happy": {
+      "file": "beep-happy.mp3",
+      "description": "Cheerful robot beep",
+      "volume": 0.5,
+      "loop": false,
+      "usageContext": "Success moments, positive confirmations",
+      "personaNotes": "Upbeat, friendly tone"
+    },
+    
+    "beep-thinking": {
+      "file": "beep-thinking.mp3",
+      "description": "Contemplative processing sound",
+      "volume": 0.4,
+      "loop": false,
+      "usageContext": "When PAL is explaining or calculating",
+      "personaNotes": "Thoughtful, measured beep"
+    },
+    
+    "beep-excited": {
+      "file": "beep-excited.mp3",
+      "description": "Enthusiastic chirp",
+      "volume": 0.6,
+      "loop": false,
+      "usageContext": "Major feature reveals, celebrations",
+      "personaNotes": "High-energy, delighted sound"
+    },
+    
+    "beep-neutral": {
+      "file": "beep-neutral.mp3",
+      "description": "Standard acknowledgment beep",
+      "volume": 0.4,
+      "loop": false,
+      "usageContext": "General transitions, neutral moments",
+      "personaNotes": "Professional, unobtrusive"
+    },
+    
+    "whoosh-transition": {
+      "file": "whoosh-transition.mp3",
+      "description": "Smooth scene transition sound",
+      "volume": 0.3,
+      "loop": false,
+      "usageContext": "Scene changes, PAL position moves",
+      "personaNotes": "Swift, clean transition"
+    },
+    
+    "celebration": {
+      "file": "celebration.mp3",
+      "description": "Short completion fanfare",
+      "volume": 0.5,
+      "loop": false,
+      "usageContext": "Tutorial completion, major achievements",
+      "personaNotes": "Triumphant but brief (2-3 seconds)"
+    }
+  },
+  
+  "guidelines": {
+    "volume": "All volumes are relative (0.0-1.0). Adjust based on user environment.",
+    "overlap": "Avoid playing multiple beeps simultaneously. Queue if needed.",
+    "professionalTone": "Keep sounds subtle and workplace-appropriate.",
+    "personaConsistency": "Use same sounds for similar contexts across all PAL features."
+  },
+  
+  "sceneUsage": {
+    "scene1": ["beep-excited", "beep-happy", "typing-soft"],
+    "scene2": ["beep-thinking", "typing-soft"],
+    "scene3": ["whoosh-transition", "typing-soft"],
+    "scene4": ["beep-happy", "beep-excited", "typing-soft"],
+    "scene5": ["beep-thinking", "beep-happy", "typing-soft"],
+    "scene6": ["beep-excited", "typing-soft"],
+    "scene7": ["whoosh-transition", "beep-happy", "typing-soft"],
+    "scene8": ["beep-thinking", "typing-soft"],
+    "scene9": ["beep-neutral", "typing-soft"],
+    "scene10": ["beep-excited", "whoosh-transition", "beep-happy", "typing-soft"],
+    "scene11": ["beep-thinking", "typing-soft"],
+    "scene12": ["beep-thinking", "typing-soft"],
+    "scene13": ["celebration", "beep-excited", "typing-soft"]
+  },
+  
+  "implementationNotes": {
+    "autoLooping": "typing-soft and typing-fast automatically loop when typing starts",
+    "autoStopping": "Typing sounds stop when typing completes or is skipped",
+    "preloading": "Sounds are lazy-loaded on first use and cached for subsequent plays",
+    "errorHandling": "Failed sound loads are logged but don't break the experience",
+    "browserSupport": "Uses HTML5 Audio API - works in all modern browsers including WebView2"
+  }
+}

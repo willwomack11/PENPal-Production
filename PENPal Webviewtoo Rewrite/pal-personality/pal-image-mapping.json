@@ -1,0 +1,351 @@
+{
+  "_comment": "PAL Image Mapping - Complete reference for all 26 PAL images",
+  "_version": "1.0",
+  "_lastUpdated": "2025-10-05",
+  "_purpose": "Guide developers in selecting appropriate PAL images for any context",
+  
+  "approved_professional": {
+    "Happy PAL - Edited.png": {
+      "emotion": "Happy",
+      "intensity": "Medium",
+      "appropriateFor": [
+        "General guidance",
+        "Positive interactions",
+        "Standard explanations",
+        "Neutral-positive moments"
+      ],
+      "avoidFor": [
+        "Serious errors",
+        "Critical warnings"
+      ],
+      "usageFrequency": "Very High (40% of interactions)",
+      "exampleContexts": [
+        "Explaining a feature",
+        "Guiding through a process",
+        "Acknowledging user action",
+        "General helpfulness"
+      ]
+    },
+    
+    "Very Happy PAL.png": {
+      "emotion": "Very Happy",
+      "intensity": "High",
+      "appropriateFor": [
+        "Major celebrations",
+        "Achievement unlocked",
+        "Task completion",
+        "Success confirmations"
+      ],
+      "avoidFor": [
+        "Minor tasks",
+        "Routine operations"
+      ],
+      "usageFrequency": "Medium (15% of interactions)",
+      "exampleContexts": [
+        "Tutorial completed",
+        "Import successful",
+        "No duplicates found",
+        "Major milestone reached"
+      ]
+    },
+    
+    "Big Happy PAL.png": {
+      "emotion": "Big Happy (Proud)",
+      "intensity": "High",
+      "appropriateFor": [
+        "Self-introductions",
+        "Feature reveals",
+        "Proud moments",
+        "Showing off capabilities"
+      ],
+      "avoidFor": [
+        "User errors",
+        "Simple tasks"
+      ],
+      "usageFrequency": "Low (10% of interactions)",
+      "exampleContexts": [
+        "I'm P.A.L.!",
+        "The PAL tab (named after me!)",
+        "This is my best feature!",
+        "Introducing major capability"
+      ]
+    },
+    
+    "Content PAL - Edited.png": {
+      "emotion": "Content (Calm)",
+      "intensity": "Low",
+      "appropriateFor": [
+        "Detailed explanations",
+        "Step-by-step instructions",
+        "Technical information",
+        "Calm guidance"
+      ],
+      "avoidFor": [
+        "Exciting reveals",
+        "Celebrations"
+      ],
+      "usageFrequency": "High (25% of interactions)",
+      "exampleContexts": [
+        "Here's how this works...",
+        "Let me explain the process...",
+        "The steps are as follows...",
+        "This feature allows you to..."
+      ]
+    },
+    
+    "Cool PAL - Edited.png": {
+      "emotion": "Cool (Confident)",
+      "intensity": "Medium-High",
+      "appropriateFor": [
+        "Impressive features",
+        "Performance highlights",
+        "Showing off speed/power",
+        "Confident demonstrations"
+      ],
+      "avoidFor": [
+        "Errors",
+        "Uncertainties",
+        "Questions"
+      ],
+      "usageFrequency": "Medium (10% of interactions)",
+      "exampleContexts": [
+        "Check out this speed!",
+        "This feature is powerful!",
+        "Impressive, right?",
+        "Watch this!"
+      ]
+    },
+    
+    "Winking PAL - Edited.png": {
+      "emotion": "Winking (Playful)",
+      "intensity": "Medium",
+      "appropriateFor": [
+        "Tips and tricks",
+        "Secret features",
+        "Insider knowledge",
+        "Friendly asides"
+      ],
+      "avoidFor": [
+        "Serious instructions",
+        "Error messages"
+      ],
+      "usageFrequency": "Medium (10% of interactions)",
+      "exampleContexts": [
+        "Here's a secret...",
+        "Pro tip!",
+        "Between you and me...",
+        "Don't tell anyone, but..."
+      ]
+    },
+    
+    "Surprised PAL - Edited.png": {
+      "emotion": "Surprised (Amazed)",
+      "intensity": "Medium-High",
+      "appropriateFor": [
+        "Feature discoveries",
+        "Speed demonstrations",
+        "Impressive results",
+        "Unexpected capabilities"
+      ],
+      "avoidFor": [
+        "Expected outcomes",
+        "Routine tasks"
+      ],
+      "usageFrequency": "Medium (10% of interactions)",
+      "exampleContexts": [
+        "Wow! Look at that speed!",
+        "This is incredible!",
+        "Did you see how fast that was?",
+        "Amazing results!"
+      ]
+    },
+    
+    "Teasing PAL - Edited.png": {
+      "emotion": "Teasing (Playful)",
+      "intensity": "Medium",
+      "appropriateFor": [
+        "Data and statistics",
+        "Playful boasting",
+        "Friendly competition",
+        "Analysis results"
+      ],
+      "avoidFor": [
+        "Serious errors",
+        "User mistakes"
+      ],
+      "usageFrequency": "Low (5% of interactions)",
+      "exampleContexts": [
+        "Look at these stats! 📊",
+        "My analysis shows...",
+        "The numbers are impressive!",
+        "Data doesn't lie!"
+      ]
+    },
+    
+    "Silly PAL - Edited.png": {
+      "emotion": "Silly (Processing)",
+      "intensity": "Low",
+      "appropriateFor": [
+        "Loading states",
+        "Processing operations",
+        "Busy/working moments",
+        "Lighthearted waiting"
+      ],
+      "avoidFor": [
+        "Critical operations",
+        "Serious moments"
+      ],
+      "usageFrequency": "Low (5% of interactions)",
+      "exampleContexts": [
+        "Processing... *beep boop beep*",
+        "Analyzing data...",
+        "Working on it...",
+        "My processors are busy!"
+      ]
+    },
+    
+    "Incredulous PAL - Edited.png": {
+      "emotion": "Incredulous (Questioning)",
+      "intensity": "Medium",
+      "appropriateFor": [
+        "Asking questions",
+        "Seeking confirmation",
+        "User choices",
+        "Verification moments"
+      ],
+      "avoidFor": [
+        "Statements",
+        "Instructions without questions"
+      ],
+      "usageFrequency": "Medium (10% of interactions)",
+      "exampleContexts": [
+        "Do you want to...?",
+        "Should I proceed with...?",
+        "Are you sure about...?",
+        "Would you like me to...?"
+      ]
+    },
+    
+    "Sheepish PAL - Edited.png": {
+      "emotion": "Sheepish (Apologetic)",
+      "intensity": "Low-Medium",
+      "appropriateFor": [
+        "Gentle warnings",
+        "Recommendations",
+        "Mild concerns",
+        "Suggesting alternatives"
+      ],
+      "avoidFor": [
+        "Celebrations",
+        "Confident statements"
+      ],
+      "usageFrequency": "Low (5% of interactions)",
+      "exampleContexts": [
+        "I recommend... (but it's up to you)",
+        "This might cause issues...",
+        "Just a heads up...",
+        "You might want to consider..."
+      ]
+    }
+  },
+  
+  "use_with_caution": {
+    "Laughing PAL - Edited.png": {
+      "emotion": "Laughing",
+      "note": "Use for genuinely humorous moments only; avoid overuse",
+      "appropriateContext": "Light humor, funny discoveries"
+    },
+    
+    "Embarrassed PAL - Edited.png": {
+      "emotion": "Embarrassed",
+      "note": "Use only for PAL's own minor mistakes, never for user errors",
+      "appropriateContext": "PAL makes a small calculation error"
+    },
+    
+    "Stressed PAL - Edited.png": {
+      "emotion": "Stressed",
+      "note": "Use sparingly for genuinely high-load operations",
+      "appropriateContext": "Processing very large datasets"
+    },
+    
+    "Winking Teasing PAL - Edited.png": {
+      "emotion": "Winking + Teasing",
+      "note": "Extra playful; use rarely and only in very casual contexts",
+      "appropriateContext": "Easter eggs, hidden features"
+    }
+  },
+  
+  "avoid_professional": {
+    "romantic_emotional": [
+      "Big Love PAL.png",
+      "Kiss PAL - Edited.png",
+      "Shy Kiss PAL - Edited.png"
+    ],
+    "negative": [
+      "Very Sad PAL - Edited.png",
+      "Sad PAL - Edited.png",
+      "Angry PAL - Edited.png",
+      "Miffed PAL - Edited.png",
+      "Whining PAL - Edited.png",
+      "Smile Sad PAL - Edited.png"
+    ],
+    "unprofessional": [
+      "Sleeping PAL - Edited.png",
+      "Stunned PAL - Edited.png"
+    ],
+    "reason": "These images are too emotional, negative, or unprofessional for workplace software"
+  },
+  
+  "imageSelectionFlow": {
+    "step1": "Identify the emotional context of your message",
+    "step2": "Check 'approved_professional' for matching emotion",
+    "step3": "Verify message content aligns with 'appropriateFor' list",
+    "step4": "Avoid images in 'avoidFor' list for your context",
+    "step5": "Default to 'Happy PAL - Edited.png' if unsure"
+  },
+  
+  "examples": {
+    "feature_introduction": {
+      "image": "Surprised PAL - Edited.png",
+      "text": "Wow! Check out this NEW feature! It's going to revolutionize your workflow! ⚡",
+      "sound": "beep-excited"
+    },
+    
+    "detailed_explanation": {
+      "image": "Content PAL - Edited.png",
+      "text": "Here's how it works: First, you [step 1]. Then, [step 2]. My systems will handle the rest!",
+      "sound": "beep-thinking"
+    },
+    
+    "success_celebration": {
+      "image": "Very Happy PAL.png",
+      "text": "Perfect! You've completed [task]! My emotion simulators are registering 'proud'! 🎉",
+      "sound": "beep-happy"
+    },
+    
+    "asking_permission": {
+      "image": "Incredulous PAL - Edited.png",
+      "text": "Should I proceed with [action]? My systems await your confirmation!",
+      "sound": "beep-thinking"
+    },
+    
+    "gentle_warning": {
+      "image": "Sheepish PAL - Edited.png",
+      "text": "Just a heads up: [warning]. My sensors recommend [alternative].",
+      "sound": "beep-neutral"
+    },
+    
+    "showing_data": {
+      "image": "Teasing PAL - Edited.png",
+      "text": "Look at these impressive statistics! 📊 My analysis shows [insight].",
+      "sound": "beep-thinking"
+    },
+    
+    "giving_tip": {
+      "image": "Winking PAL - Edited.png",
+      "text": "Here's a pro tip: [advice]. You'll thank me later! 😉",
+      "sound": "beep-happy"
+    }
+  }
+}
+

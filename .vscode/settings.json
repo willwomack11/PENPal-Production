@@ -1,0 +1,9 @@
+{
+    "git.enableSmartCommit": true,
+    "git.postCommitCommand": "push",
+    "git.rememberPostCommitCommand": false,
+    "git.autofetch": true,
+    "chatgpt.config": {
+        
+    }
+}
