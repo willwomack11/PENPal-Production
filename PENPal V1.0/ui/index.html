@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html data-theme="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.E.N.P.A.L.</title>
+    <link rel="stylesheet" href="styles.css">
+    <link id="theme-css" rel="stylesheet" href="">
+    <script>
+        // Load theme immediately to prevent flash
+        // Priority: URL parameter > localStorage > default
+        (function() {
+            // Get theme from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlTheme = urlParams.get('theme');
+            
+            // Use URL theme if provided, otherwise fall back to localStorage or default
+            const savedTheme = urlTheme || localStorage.getItem('penpal-theme') || 'schwab-pro';
+            
+            // Apply theme immediately
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('theme-css').setAttribute('href', 'themes/' + savedTheme + '.css');
+            
+            // Save to localStorage for consistency
+            localStorage.setItem('penpal-theme', savedTheme);
+            
+            console.log('Theme loaded:', savedTheme, '(from', urlTheme ? 'URL' : 'localStorage', ')');
+        })();
+    </script>
+</head>
+<body>
+    <div id="app" class="app-grid">
+        <!-- Titlebar -->
+        <div class="appbar">
+            <header class="titlebar">
+                <div class="flex items-center gap-2 select-none">
+                    <!-- Sidebar toggle button -->
+                    <button id="sidebar-toggle" aria-label="Toggle sidebar" class="sidebar-toggle-btn" data-no-drag>
+                        <svg viewBox="0 0 24 24" class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <g id="hamburger-icon" style="transform-origin: center">
+                                <animateTransform
+                                    attributeName="transform"
+                                    type="scale"
+                                    begin="click"
+                                    dur="0.45s"
+                                    values="1,1; 1.3,0.7; 0.8,1.2; 1.1,0.9; 1,1"
+                                    keyTimes="0; 0.3; 0.6; 0.8; 1"
+                                    calcMode="spline"
+                                    keySplines="0.5 0 0.5 1; 0.5 0 0.5 1; 0.5 0 0.5 1; 0.5 0 0.5 1"
+                                />
+                                <path d="M3 6h18" />
+                                <path d="M3 12h18" />
+                                <path d="M3 18h18" />
+                            </g>
+                        </svg>
+                    </button>
+                    <span class="text-lg font-semibold tracking-wider">P.E.N.P.A.L.</span>
+                </div>
+                <div id="title-center" class="truncate text-center text-lg font-semibold select-none titlebar-drag-region">Manage KBAs</div>
+                <!-- Window controls -->
+                <div class="window-controls">
+                    <!-- Profile Photo Squircle -->
+                    <div id="titlebar-profile-photo" style="width: 32px; height: 32px; border-radius: 8px; overflow: hidden; cursor: pointer; margin-right: var(--space-2);" title="Profile" onclick="document.querySelector('.nav-item[data-route=profile]')?.click()">
+                        <!-- Default: Happy PAL -->
+                        <img id="titlebar-photo-default" src="images/pal/Happy PAL - Edited.png" alt="PAL" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                        <!-- User photo (shown when uploaded) -->
+                        <img id="titlebar-photo-img" src="" alt="Profile" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <button aria-label="Minimize" class="wc-btn" data-action="minimize">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14" />
+                        </svg>
+                    </button>
+                    <button aria-label="Maximize" class="wc-btn" data-action="maximize">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="5" width="14" height="14" rx="2" />
+                        </svg>
+                    </button>
+                    <button aria-label="Close" class="wc-btn wc-close" data-action="close">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 6l12 12M18 6L6 18" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+        </div>
+
+        <!-- Update Notification Banner -->
+        <div id="update-banner" class="update-banner hidden">
+            <div class="update-banner-content">
+                <svg class="update-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 16v-4M12 8h.01"/>
+                </svg>
+                <span id="update-message">Update available: v1.1.0</span>
+            </div>
+            <div class="update-banner-actions">
+                <button id="btn-view-changelog" class="btn-update-link">What's New?</button>
+                <button id="btn-install-update" class="btn-update-primary">Install Now</button>
+                <button id="btn-update-later" class="btn-update-secondary">Later</button>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <aside class="h-full border-r bg-surface-1 border-color transition-all overflow-hidden">
+                <nav class="absolute inset-0 pt-0 pb-4 select-none overflow-hidden w-full">
+                    <div class="nav-group flex flex-col gap-1 pb-2">
+                        <!-- Navigation items -->
+                        <a href="#kbas" data-route="kbas" data-title="Manage KBAs" class="nav-item active">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="kbas-icon" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" style="transform-origin: center">
+                                            <animateTransform attributeName="transform" type="scale" begin="click" dur="0.6s" values="1,1; 0,1; 1,1" keyTimes="0; 0.5; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                            <animateTransform attributeName="transform" type="rotate" additive="sum" begin="click" dur="0.6s" values="0; 180; 360" keyTimes="0; 0.5; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                                            <path d="M12 12l8-4.5M12 12l-8-4.5M12 12v9" />
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">KBAs</span>
+                            <span class="kinetic-bar active"></span>
+                        </a>
+
+                        <a href="#remaps" data-route="remaps" data-title="Manage Remaps" class="nav-item">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="remaps-icon" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" style="transform-origin: center">
+                                            <animateTransform attributeName="transform" type="translate" begin="click" dur="0.8s" values="0,0; 0,-3; 0,0" keyTimes="0; 0.5; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                            <animateTransform attributeName="transform" type="scale" additive="sum" begin="click" dur="0.8s" values="1,1; 1.1,0.9; 1,1.2; 1,1" keyTimes="0; 0.2; 0.6; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                            <path d="M4 8.5l8 3 8-3-8-3-8 3z" />
+                                            <path d="M4 12.5l8 3 8-3" />
+                                            <path d="M4 16.5l8 3 8-3" />
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">Remaps</span>
+                            <span class="kinetic-bar"></span>
+                        </a>
+
+                        <a href="#pal" data-route="pal" data-title="Manage P.A.L." class="nav-item">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon">
+                                    <svg id="pal-robot-svg" viewBox="10 5 80 70" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="width: 32px; height: 32px; overflow: visible;">
+                                        <g id="pal-robot-interactive-area" style="cursor: pointer;">
+                                            <rect x="0" y="0" width="100" height="80" fill="transparent"/> 
+                                            
+                                            <!-- Master trigger animation that starts on click and lasts the full animation duration -->
+                                            <animate id="palAnimMasterTrigger" attributeName="opacity" from="1" to="1" dur="1.3s" begin="click" restart="whenNotActive" />
+                                            
+                                            <!-- Reset all frozen states at the start -->
+                                            <animate xlink:href="#pal-left-eye" attributeName="x" to="37" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-left-eye" attributeName="y" to="40" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-left-eye" attributeName="height" to="10" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-right-eye" attributeName="x" to="57" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-right-eye" attributeName="y" to="40" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-right-eye" attributeName="height" to="10" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animateTransform xlink:href="#pal-robot-assembly" attributeName="transform" attributeType="XML" type="rotate" to="0 50 45" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-antenna-path" attributeName="d" to="M 50 20 Q 60 5 70 10" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-antenna-tip" attributeName="cx" to="70" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-antenna-tip" attributeName="cy" to="10" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+                                            <animateTransform xlink:href="#pal-antenna-tip" attributeName="transform" attributeType="XML" type="translate" to="0 0" dur="0.02s" begin="palAnimMasterTrigger.begin" fill="freeze" restart="always"/>
+
+                                            <g id="pal-robot-assembly" transform="rotate(0 50 45)">
+                                                <g id="pal-robot-body-and-head-base">
+                                                    <rect x="20" y="25" width="60" height="40" rx="10" fill="currentColor" opacity="0.6"/>
+                                                    <path d="M 20 34 L 20 56 C 18 57 15 55 15 52 L 15 38 C 15 35 18 33 20 34 Z" fill="currentColor" opacity="0.6"/>
+                                                    <path d="M 80 34 L 80 56 C 82 57 85 55 85 52 L 85 38 C 85 35 82 33 80 34 Z" fill="currentColor" opacity="0.6"/>
+                                                    <rect x="40" y="20" width="20" height="8" rx="4" fill="currentColor" opacity="0.6"/>
+                                                </g>
+
+                                                <g id="pal-robot-antenna">
+                                                    <path id="pal-antenna-path" d="M 50 20 Q 60 5 70 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                                    <circle id="pal-antenna-tip" cx="70" cy="10" r="4" fill="currentColor" stroke="currentColor" stroke-width="1"/>
+                                                    
+                                                    <animate xlink:href="#pal-antenna-path" id="palAnimAntennaPathBendLeft" attributeName="d" from="M 50 20 Q 60 5 70 10" to="M 50 20 Q 55 8 67 12" dur="0.22s" begin="palAnimMasterTrigger.begin+0.19s" fill="freeze" calcMode="spline" keySplines="0.42 0 0.58 1" restart="always"/>
+                                                    <animate xlink:href="#pal-antenna-path" id="palAnimAntennaPathBendRight" attributeName="d" from="M 50 20 Q 55 8 67 12" to="M 50 20 Q 65 2 73 8" dur="0.29s" begin="palAnimMasterTrigger.begin+0.67s" fill="freeze" calcMode="spline" keySplines="0.42 0 0.58 1" restart="always"/>
+                                                    <animate xlink:href="#pal-antenna-path" id="palAnimAntennaPathReturn" attributeName="d" from="M 50 20 Q 65 2 73 8" to="M 50 20 Q 60 5 70 10" dur="0.15s" begin="palAnimMasterTrigger.begin+1.02s" fill="freeze" calcMode="spline" keySplines="0.42 0 0.58 1" restart="always"/>
+                                                    
+                                                    <animate xlink:href="#pal-antenna-tip" id="palAnimAntennaTipFollowLeftX" attributeName="cx" from="70" to="67" dur="0.22s" begin="palAnimMasterTrigger.begin+0.19s" fill="freeze" calcMode="spline" keySplines="0.42 0 0.58 1" restart="always"/>
+                                                    <animate xlink:href="#pal-antenna-tip" id="palAnimAntennaTipFollowLeftY" attributeName="cy" from="10" to="12" dur="0.22s" begin="palAnimMasterTrigger.begin+0.19s" fill="freeze" calcMode="spline" keySplines="0.42 0 0.58 1" restart="always"/>
+                                                    <animate xlink:href="#pal-antenna-tip" id="palAnimAntennaTipFollowRightX" attributeName="cx" from="67" to="73" dur="0.29s" begin="palAnimMasterTrigger.begin+0.67s" fill="freeze" calcMode="spline" keySplines="0.42 0 0.58 1" restart="always"/>
+                                                    <animate xlink:href="#pal-antenna-tip" id="palAnimAntennaTipFollowRightY" attributeName="cy" from="12" to="8" dur="0.29s" begin="palAnimMasterTrigger.begin+0.67s" fill="freeze" calcMode="spline" keySplines="0.42 0 0.58 1" restart="always"/>
+                                                    <animate xlink:href="#pal-antenna-tip" id="palAnimAntennaTipFollowReturnX" attributeName="cx" from="73" to="70" dur="0.15s" begin="palAnimMasterTrigger.begin+1.02s" fill="freeze" calcMode="spline" keySplines="0.42 0 0.58 1" restart="always"/>
+                                                    <animate xlink:href="#pal-antenna-tip" id="palAnimAntennaTipFollowReturnY" attributeName="cy" from="8" to="10" dur="0.15s" begin="palAnimMasterTrigger.begin+1.02s" fill="freeze" calcMode="spline" keySplines="0.42 0 0.58 1" restart="always"/>
+                                                    
+                                                    <animateTransform xlink:href="#pal-antenna-tip" id="palAnimAntennaTipWobbleLeft" attributeName="transform" attributeType="XML" type="translate" values="0 0; 2 0; -1 1; 0 0" keyTimes="0; 0.3; 0.7; 1" dur="0.43s" begin="palAnimMasterTrigger.begin+0.26s" fill="freeze" calcMode="spline" keySplines="0.3 0 0.7 1; 0.25 0.5 0.75 1; 0.25 0.5 0.75 1" restart="always"/>
+                                                    <animateTransform xlink:href="#pal-antenna-tip" id="palAnimAntennaTipWobbleRight" attributeName="transform" attributeType="XML" type="translate" values="0 0; -2 0; 1 1; 0 0" keyTimes="0; 0.3; 0.7; 1" dur="0.5s" begin="palAnimMasterTrigger.begin+0.74s" fill="freeze" calcMode="spline" keySplines="0.3 0 0.7 1; 0.25 0.5 0.75 1; 0.25 0.5 0.75 1" restart="always"/>
+                                                    <animateTransform xlink:href="#pal-antenna-tip" id="palAnimAntennaTipWobbleReturn" attributeName="transform" attributeType="XML" type="translate" values="0 0; 0 -1; 0 0" keyTimes="0; 0.5; 1" dur="0.29s" begin="palAnimMasterTrigger.begin+1.06s" fill="freeze" calcMode="spline" keySplines="0.25 0.5 0.75 1; 0.25 0.5 0.75 1" restart="always"/>
+                                                </g>
+
+                                                <g id="pal-robot-face-display">
+                                                    <rect x="28" y="32" width="44" height="26" rx="6" fill="white" opacity="0.95"/>
+                                                    
+                                                    <g id="pal-robot-eyes" fill="currentColor">
+                                                        <rect id="pal-left-eye" x="37" y="40" width="6" height="10" rx="3">
+                                                            <animate id="palAnimLeftBlink1Close" attributeName="height" from="10" to="2" dur="0.07s" begin="palAnimMasterTrigger.begin+0.07s" fill="freeze" restart="always"/>
+                                                            <animate attributeName="y" from="40" to="44" dur="0.07s" begin="palAnimMasterTrigger.begin+0.07s" fill="freeze" restart="always"/>
+                                                            <animate id="palAnimLeftBlink1Open" attributeName="height" from="2" to="10" dur="0.07s" begin="palAnimMasterTrigger.begin+0.14s" fill="freeze" restart="always"/>
+                                                            <animate attributeName="y" from="44" to="40" dur="0.07s" begin="palAnimMasterTrigger.begin+0.14s" fill="freeze" restart="always"/>
+                                                            
+                                                            <animate id="palAnimLeftEyeLookUpLeftX" attributeName="x" from="37" to="33" dur="0.22s" begin="palAnimMasterTrigger.begin+0.19s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            <animate id="palAnimLeftEyeLookUpLeftY" attributeName="y" from="40" to="36" dur="0.22s" begin="palAnimMasterTrigger.begin+0.19s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            
+                                                            <animate id="palAnimLeftBlink2Close" attributeName="height" from="10" to="2" dur="0.07s" begin="palAnimMasterTrigger.begin+0.72s" fill="freeze" restart="always"/>
+                                                            <animate attributeName="y" from="36" to="40" dur="0.07s" begin="palAnimMasterTrigger.begin+0.72s" fill="freeze" restart="always"/>
+                                                            <animate id="palAnimLeftBlink2Open" attributeName="height" from="2" to="10" dur="0.07s" begin="palAnimMasterTrigger.begin+0.79s" fill="freeze" restart="always"/>
+                                                            <animate attributeName="y" from="40" to="36" dur="0.07s" begin="palAnimMasterTrigger.begin+0.79s" fill="freeze" restart="always"/>
+
+                                                            <animate id="palAnimLeftEyeLookUpRightX" attributeName="x" from="33" to="41" dur="0.29s" begin="palAnimMasterTrigger.begin+0.67s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            <animate id="palAnimLeftEyeLookUpRightY" attributeName="y" from="36" to="36" dur="0.29s" begin="palAnimMasterTrigger.begin+0.67s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            
+                                                            <animate id="palAnimLeftEyeReturnX" attributeName="x" from="41" to="37" dur="0.15s" begin="palAnimMasterTrigger.begin+1.02s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            <animate id="palAnimLeftEyeReturnY" attributeName="y" from="36" to="40" dur="0.15s" begin="palAnimMasterTrigger.begin+1.02s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                        </rect>
+                                                        
+                                                        <rect id="pal-right-eye" x="57" y="40" width="6" height="10" rx="3">
+                                                            <animate id="palAnimRightBlink1Close" attributeName="height" from="10" to="2" dur="0.07s" begin="palAnimMasterTrigger.begin+0.07s" fill="freeze" restart="always"/>
+                                                            <animate attributeName="y" from="40" to="44" dur="0.07s" begin="palAnimMasterTrigger.begin+0.07s" fill="freeze" restart="always"/>
+                                                            <animate id="palAnimRightBlink1Open" attributeName="height" from="2" to="10" dur="0.07s" begin="palAnimMasterTrigger.begin+0.14s" fill="freeze" restart="always"/>
+                                                            <animate attributeName="y" from="44" to="40" dur="0.07s" begin="palAnimMasterTrigger.begin+0.14s" fill="freeze" restart="always"/>
+
+                                                            <animate id="palAnimRightEyeLookUpLeftX" attributeName="x" from="57" to="53" dur="0.22s" begin="palAnimMasterTrigger.begin+0.19s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            <animate id="palAnimRightEyeLookUpLeftY" attributeName="y" from="40" to="36" dur="0.22s" begin="palAnimMasterTrigger.begin+0.19s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            
+                                                            <animate id="palAnimRightBlink2Close" attributeName="height" from="10" to="2" dur="0.07s" begin="palAnimMasterTrigger.begin+0.72s" fill="freeze" restart="always"/>
+                                                            <animate attributeName="y" from="36" to="40" dur="0.07s" begin="palAnimMasterTrigger.begin+0.72s" fill="freeze" restart="always"/>
+                                                            <animate id="palAnimRightBlink2Open" attributeName="height" from="2" to="10" dur="0.07s" begin="palAnimMasterTrigger.begin+0.79s" fill="freeze" restart="always"/>
+                                                            <animate attributeName="y" from="40" to="36" dur="0.07s" begin="palAnimMasterTrigger.begin+0.79s" fill="freeze" restart="always"/>
+                                                            
+                                                            <animate id="palAnimRightEyeLookUpRightX" attributeName="x" from="53" to="61" dur="0.29s" begin="palAnimMasterTrigger.begin+0.67s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            <animate id="palAnimRightEyeLookUpRightY" attributeName="y" from="36" to="36" dur="0.29s" begin="palAnimMasterTrigger.begin+0.67s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            
+                                                            <animate id="palAnimRightEyeReturnX" attributeName="x" from="61" to="57" dur="0.15s" begin="palAnimMasterTrigger.begin+1.02s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                            <animate id="palAnimRightEyeReturnY" attributeName="y" from="36" to="40" dur="0.15s" begin="palAnimMasterTrigger.begin+1.02s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                                        </rect>
+                                                    </g>
+                                                </g>
+                                            </g>
+
+                                            <animateTransform xlink:href="#pal-robot-assembly" id="palAnimAssemblyTiltLeft" attributeName="transform" attributeType="XML" type="rotate" from="0 50 45" to="-8 50 45" dur="0.22s" begin="palAnimMasterTrigger.begin+0.19s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                            <animateTransform xlink:href="#pal-robot-assembly" id="palAnimAssemblyTiltRight" attributeName="transform" attributeType="XML" type="rotate" from="-8 50 45" to="8 50 45" dur="0.29s" begin="palAnimMasterTrigger.begin+0.67s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                            <animateTransform xlink:href="#pal-robot-assembly" id="palAnimAssemblyReturn" attributeName="transform" attributeType="XML" type="rotate" from="8 50 45" to="0 50 45" dur="0.15s" begin="palAnimMasterTrigger.begin+1.02s" fill="freeze" calcMode="spline" keySplines="0.33 0.0 0.67 1.0" restart="always"/>
+                                            
+                                            <!-- Final cleanup: reset everything at the end so next click starts clean -->
+                                            <animate xlink:href="#pal-left-eye" attributeName="x" to="37" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-left-eye" attributeName="y" to="40" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-left-eye" attributeName="height" to="10" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-right-eye" attributeName="x" to="57" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-right-eye" attributeName="y" to="40" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-right-eye" attributeName="height" to="10" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animateTransform xlink:href="#pal-robot-assembly" attributeName="transform" attributeType="XML" type="rotate" to="0 50 45" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-antenna-path" attributeName="d" to="M 50 20 Q 60 5 70 10" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-antenna-tip" attributeName="cx" to="70" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animate xlink:href="#pal-antenna-tip" attributeName="cy" to="10" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                            <animateTransform xlink:href="#pal-antenna-tip" attributeName="transform" attributeType="XML" type="translate" to="0 0" dur="0.02s" begin="palAnimMasterTrigger.begin+1.22s" fill="freeze" restart="always"/>
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">PALSearch</span>
+                            <span class="kinetic-bar"></span>
+                        </a>
+
+                        <!-- ========== For FUTURE SHARING FEATURE - DO NOT DELETE ========== -->
+                        <!-- <a href="#sharing" data-route="sharing" data-title="Sharing" class="nav-item">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="sharing-icon-wrapper">
+                                            <rect x="0" y="0" width="24" height="24" fill="transparent"/>
+                                            <g stroke="currentColor" stroke-width="1.5" fill="currentColor">
+                                                <style>
+                                                    #sharing-icon-wrapper:hover { cursor: pointer; opacity: .8; }
+                                                    .animated-line { stroke-dasharray: 15; stroke-dashoffset: 0; }
+                                                    .animated-circle { transform: scale(1); transform-origin: center; }
+                                                </style>
+                                                <g class="main-node" style="transform-origin: center">
+                                                    <circle cx="5" cy="12" r="3" />
+                                                    <animateTransform attributeName="transform" type="scale" begin="sharing-icon-wrapper.click" dur="0.6s" values="1; 1.2; 1" keyTimes="0; 0.5; 1" />
+                                                </g>
+                                                <g fill="none">
+                                                    <path class="animated-line" d="M6.5,12.5 L17.5,17.5">
+                                                        <animate attributeName="stroke-dashoffset" begin="sharing-icon-wrapper.click + 0.1s" dur="0.5s" values="0; 15; 0" keyTimes="0; 0.01; 1" fill="freeze" />
+                                                    </path>
+                                                    <path class="animated-line" d="M17.5,6.5 L6.5,11.5">
+                                                        <animate attributeName="stroke-dashoffset" begin="sharing-icon-wrapper.click + 0.1s" dur="0.5s" values="0; 15; 0" keyTimes="0; 0.01; 1" fill="freeze" />
+                                                    </path>
+                                                </g>
+                                                <g>
+                                                    <circle class="animated-circle" cx="19" cy="18" r="3">
+                                                        <animateTransform attributeName="transform" type="scale" begin="sharing-icon-wrapper.click + 0.3s" dur="0.4s" values="1; 0; 1.1; 1" keyTimes="0; 0.01; 0.6; 1" fill="freeze" />
+                                                    </circle>
+                                                    <circle class="animated-circle" cx="19" cy="6" r="3">
+                                                        <animateTransform attributeName="transform" type="scale" begin="sharing-icon-wrapper.click + 0.3s" dur="0.4s" values="1; 0; 1.1; 1" keyTimes="0; 0.01; 0.6; 1" fill="freeze" />
+                                                    </circle>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">Sharing</span>
+                            <span class="kinetic-bar"></span>
+                        </a> -->
+                        <!-- ========== END FUTURE SHARING FEATURE ========== -->
+
+                        <a href="#stats" data-route="stats" data-title="Statistics" class="nav-item">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon">
+                                    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="stats-icon" style="cursor: pointer; transform-origin: center">
+                                            <g style="transform-origin: 16px 16px">
+                                                <path d="M16,16 H29 A13,13 0 1 1 16,3 Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+                                            </g>
+                                            <g transform="translate(1, -1)" style="transform-origin: 16px 16px">
+                                                <path d="M16,16 V3 A13,13 0 0 1 29,16 Z" fill="currentColor" />
+                                                <animateTransform attributeName="transform" type="scale" begin="stats-icon.click + 0.1s" dur="0.6s" values="0; 1.1; 0.95; 1" keyTimes="0; 0.6; 0.8; 1" />
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">Stats</span>
+                            <span class="kinetic-bar"></span>
+                        </a>
+
+                        <a href="#tools" data-route="tools" data-title="Tools" class="nav-item">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon">
+                                    <svg viewBox="0 0 366.523 366.523" xmlns="http://www.w3.org/2000/svg" style="overflow: visible">
+                                        <g id="tools-icon" fill="currentColor" style="transform-origin: 207px 135px">
+                                            <path d="M358.379,84.649c-1.666-3.766-5.078-6.469-9.125-7.228c-4.053-0.762-8.211,0.523-11.127,3.429l-46.148,45.966 c-6.986,6.987-16.279,10.835-26.162,10.836c-9.881,0-19.172-3.848-26.16-10.837c-6.988-6.988-10.837-16.278-10.838-26.161 c0-9.883,3.85-19.173,10.822-26.148l46.107-45.974c2.922-2.912,4.219-7.079,3.465-11.135c-0.754-4.056-3.461-7.479-7.232-9.146 c-12.121-5.362-25.594-8.197-38.965-8.198c-24.838,0.001-47.881,9.362-64.879,26.361L162.939,41.61 c-26.348,26.348-34.146,65.179-20.72,99.207L17.281,265.755C6.138,276.9,0.001,291.714,0,307.473 c-0.001,15.759,6.136,30.574,17.279,41.719c11.145,11.144,25.961,17.279,41.719,17.279c15.759-0.001,30.574-6.137,41.719-17.279 L225.668,224.24c10.719,4.191,22.238,6.379,33.797,6.379c24.705,0,47.93-9.619,65.396-27.088l15.195-15.194 C366.678,161.714,374.039,120.046,358.379,84.649z M259.465,205.619c-10.801-0.002-21.477-2.541-31.002-7.481 c-5.295-2.744-11.396-1.079-15.518,3.293L83.038,331.512c-6.422,6.423-14.96,9.958-24.041,9.958s-17.619-3.536-24.041-9.957 c-6.42-6.422-9.957-14.959-9.957-24.04s3.537-17.619,9.959-24.041l130.06-129.925c4.485-4.262,6.041-10.226,3.294-15.521 c-13.596-26.223-8.598-57.795,12.305-78.698l15.197-15.196c12.277-12.278,29.041-19.04,47.201-19.04 c3.373,0,6.752,0.243,10.096,0.719l-31.135,31.045c-11.711,11.71-18.158,27.279-18.158,43.839 c0.002,16.561,6.449,32.13,18.16,43.839c11.709,11.711,27.279,18.16,43.84,18.159c16.561-0.002,32.129-6.45,43.82-18.141 l31.215-31.093c2.965,20.931-3.602,42.364-18.475,57.238l-15.195,15.196C294.438,198.598,277.49,205.619,259.465,205.619z"/>
+                                            <path d="M61.894,285.078c-5.209,0-10.106,2.027-13.789,5.711c-3.682,3.684-5.711,8.58-5.711,13.789s2.028,10.104,5.711,13.789 c3.683,3.683,8.58,5.711,13.789,5.711c5.209-0.002,10.105-2.028,13.789-5.713c3.684-3.683,5.711-8.58,5.711-13.787 c0-5.209-2.028-10.106-5.711-13.789C71.999,287.104,67.103,285.078,61.894,285.078z"/>
+                                            <animateTransform attributeName="transform" type="rotate" begin="click" dur="0.7s" values="0; -45; 5; 0" keyTimes="0; 0.5; 0.8; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">Tools</span>
+                            <span class="kinetic-bar"></span>
+                        </a>
+
+                        <a href="#settings" data-route="settings" data-title="Settings" class="nav-item">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="settings-icon" stroke="currentColor" stroke-width="1.5" fill="none" style="transform-origin: center">
+                                            <animateTransform attributeName="transform" type="rotate" begin="click" dur="0.7s" values="0; -20; 360" keyTimes="0; 0.2; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                            <path d="M13.7654 2.15224C13.3978 2 12 2 12 2C12 2 10.6022 2 10.2346 2.15224C9.74457 2.35523 9.35522 2.74458 9.15223 3.23463C9.05957 3.45834 9.0233 3.7185 9.00911 4.09799C8.98826 4.65568 8.70226 5.17189 8.21894 5.45093C7.73564 5.72996 7.14559 5.71954 6.65219 5.45876C6.31645 5.2813 6.07301 5.18262 5.83294 5.15102C5.30704 5.08178 4.77518 5.22429 4.35436 5.5472C4.03874 5.78938 3.80577 6.1929 3.33983 6.99993C2.87389 7.80697 2.64092 8.21048 2.58899 8.60491C2.51976 9.1308 2.66227 9.66266 2.98518 10.0835C3.13256 10.2756 3.3397 10.437 3.66119 10.639C4.1338 10.936 4.43789 11.4419 4.43786 12C4.43783 12.5581 4.13375 13.0639 3.66118 13.3608C3.33965 13.5629 3.13248 13.7244 2.98508 13.9165C2.66217 14.3373 2.51966 14.8691 2.5889 15.395C2.64082 15.7894 2.87379 16.193 3.33973 17C3.80568 17.807 4.03865 18.2106 4.35426 18.4527C4.77508 18.7756 5.30694 18.9181 5.83284 18.8489C6.07289 18.8173 6.31632 18.7186 6.65204 18.5412C7.14547 18.2804 7.73556 18.27 8.2189 18.549C8.70224 18.8281 8.98826 19.3443 9.00911 19.9021C9.02331 20.2815 9.05957 20.5417 9.15223 20.7654C9.35522 21.2554 9.74457 21.6448 10.2346 21.8478C10.6022 22 12 22 12 22C12 22 13.3978 22 13.7654 21.8478C14.2554 21.6448 14.6448 21.2554 14.8477 20.7654C14.9404 20.5417 14.9767 20.2815 14.9909 19.902C15.0117 19.3443 15.2977 18.8281 15.781 18.549C16.2643 18.2699 16.8544 18.2804 17.3479 18.5412C17.6836 18.7186 17.927 18.8172 18.167 18.8488C18.6929 18.9181 19.2248 18.7756 19.6456 18.4527C19.9612 18.2105 20.1942 17.807 20.6601 16.9999C21.1261 16.1929 21.3591 15.7894 21.411 15.395C21.4802 14.8691 21.3377 14.3372 21.0148 13.9164C20.8674 13.7243 20.6602 13.5628 20.3387 13.3608C19.8662 13.0639 19.5621 12.558 19.5621 11.9999C19.5621 11.4418 19.8662 10.9361 20.3387 10.6392C20.6603 10.4371 20.8675 10.2757 21.0149 10.0835C21.3378 9.66273 21.4803 9.13087 21.4111 8.60497C21.3592 8.21055 21.1262 7.80703 20.6602 7C20.1943 6.19297 19.9613 5.78945 19.6457 5.54727C19.2249 5.22436 18.693 5.08185 18.1671 5.15109C17.9271 5.18269 17.6837 5.28136 17.3479 5.4588C16.8545 5.71959 16.2644 5.73002 15.7811 5.45096C15.2977 5.17191 15.0117 4.65566 14.9909 4.09794C14.9767 3.71848 14.9404 3.45833 14.8477 3.23463C14.6448 2.74458 14.2554 2.35523 13.7654 2.15224Z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">Settings</span>
+                            <span class="kinetic-bar"></span>
+                        </a>
+
+                        <a href="#help" data-route="help" data-title="Help" class="nav-item" onclick="event.stopPropagation(); document.querySelector('#help-icon-wrapper animateTransform')?.beginElement()">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="help-icon-wrapper">
+                                            <rect x="0" y="0" width="24" height="24" fill="transparent"/>
+                                            <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform-origin: center">
+                                                <animateTransform attributeName="transform" type="scale" begin="help-icon-wrapper.click" dur="0.6s" values="1; 0.98; 1.02; 1" keyTimes="0; 0.2; 0.6; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                                <path d="M6 10V9C6 5.68629 8.68629 3 12 3C15.3137 3 18 5.68629 18 9V10" fill="none" />
+                                                <g class="microphone" style="transform-origin: 18px 16px">
+                                                    <path d="M18 16L17.3787 18.4851C17.1561 19.3754 16.3562 20 15.4384 20H13" fill="none" />
+                                                    <animateTransform attributeName="transform" type="rotate" begin="help-icon-wrapper.click + 0.1s" dur="0.5s" values="0; 15; -5; 0" keyTimes="0; 0.4; 0.8; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                                </g>
+                                                <g class="left-earcup" style="transform-origin: 5.5px 13px">
+                                                    <path d="M6 10H6.75C7.44036 10 8 10.5596 8 11.25V14.75C8 15.4404 7.44036 16 6.75 16H6C4.34315 16 3 14.6569 3 13C3 11.3431 4.34315 10 6 10Z" fill="none" />
+                                                    <animateTransform attributeName="transform" type="scale" begin="help-icon-wrapper.click + 0.1s" dur="0.6s" values="1; 1.15; 1" keyTimes="0; 0.5; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                                </g>
+                                                <g class="right-earcup" style="transform-origin: 18.5px 13px">
+                                                    <path d="M18 10H17.25C16.5596 10 16 10.5596 16 11.25V14.75C16 15.4404 16.5596 16 17.25 16H18C19.6569 16 21 14.6569 21 13C21 11.3431 19.6569 10 18 10Z" fill="none" />
+                                                    <animateTransform attributeName="transform" type="scale" begin="help-icon-wrapper.click + 0.3s" dur="0.6s" values="1; 1.15; 1" keyTimes="0; 0.5; 1" calcMode="spline" keySplines="0.5 0 0.5 1; 0.5 0 0.5 1" />
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">Help</span>
+                            <span class="kinetic-bar"></span>
+                        </a>
+
+                        <!-- Profile Icon - Animated Coffee -->
+                        <a href="#profile" data-route="profile" data-title="Profile" class="nav-item" id="profile-nav-item">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon" style="overflow: visible;">
+                                    <svg id="profile-icon-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width: 32px; height: 32px; overflow: visible;">
+                                        <g id="profile-icon" class="profile-icon">
+                                            <!-- Body -->
+                                            <path d="M 65 145 Q 100 125 135 145 C 145 155, 150 170, 145 185 Q 100 200, 55 185 C 50 170, 55 155, 65 145 Z" fill="currentColor"/>
+                                            
+                                            <!-- Head -->
+                                            <g id="profile-head" style="transform-origin: 100px 90px">
+                                                <circle cx="100" cy="85" r="35" fill="currentColor"/>
+                                                <path id="profile-expression" stroke="currentColor" stroke-linecap="round"/>
+                                            </g>
+                                            
+                                            <!-- Arm and Cup -->
+                                            <g id="profile-arm-and-cup" style="transform-origin: 135px 140px">
+                                                <path d="M 135 140 C 155 133, 164 128, 172 120" stroke="currentColor" stroke-width="14" fill="none" stroke-linecap="round"/>
+                                                <g transform="translate(172, 118)">
+                                                    <g id="profile-coffee-cup" style="transform-origin: 0px -2px">
+                                                        <path d="M -24 -24 L -22 8 L 22 8 L 24 -24 Z" fill="currentColor" opacity="0.7"/>
+                                                        <path d="M 22 -22 C 34 -22, 34 6, 22 6" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                                        <!-- Initial steam visible immediately -->
+                                                        <g id="profile-steam-initial" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.7">
+                                                            <path transform="translate(-12, -26)" d="M 0 0 Q 5 -8 0 -18"/>
+                                                            <path transform="translate(0, -26)" d="M 0 0 Q 5 -8 0 -18"/>
+                                                            <path transform="translate(12, -26)" d="M 0 0 Q 5 -8 0 -18"/>
+                                                        </g>
+                                                        <!-- Animated steam during drinking -->
+                                                        <g id="profile-steam" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+                                                            <path transform="translate(-12, -26)" d="M 0 0 Q 5 -8 0 -18"/>
+                                                            <path transform="translate(0, -26)" d="M 0 0 Q 5 -8 0 -18"/>
+                                                            <path transform="translate(12, -26)" d="M 0 0 Q 5 -8 0 -18"/>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">Profile</span>
+                            <span class="kinetic-bar"></span>
+                        </a>
+
+                        <!-- About Icon - Animated "i" -->
+                        <a href="#about" data-route="about" data-title="About" class="nav-item">
+                            <div class="nav-icon-wrapper">
+                                <span class="icon">
+                                    <svg id="animatedIIcon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                        <title>About PENPal</title>
+                                        <desc>Click to learn more about PENPal</desc>
+
+                                        <g id="icon-elements" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" style="transform-origin: center">
+                                            <circle id="main-circle" cx="50" cy="50" r="37" stroke-width="5"/>
+
+                                            <circle id="i-dot" cx="50" cy="35" r="4" fill="currentColor" stroke="none">
+                                                <animate
+                                                    id="dotFollowSquish"
+                                                    attributeName="cy"
+                                                    from="35" to="45"
+                                                    dur="0.3s" begin="indefinite" />
+                                                
+                                                <animate
+                                                    id="dotLaunchUp"
+                                                    attributeName="cy"
+                                                    from="45" to="25"
+                                                    dur="0.2s" begin="dotFollowSquish.end"
+                                                    fill="freeze"
+                                                    calcMode="spline" keySplines="0.1 0 0.2 1"
+                                                />
+
+                                                <animate
+                                                    id="dotBounceSettle"
+                                                    attributeName="cy"
+                                                    values="25; 40; 30; 37; 32; 35"
+                                                    keyTimes="0; 0.2; 0.4; 0.6; 0.8; 1"
+                                                    dur="1.2s"
+                                                    begin="dotLaunchUp.end"
+                                                    fill="freeze"
+                                                    calcMode="spline" 
+                                                    keySplines="0.2 0 0.8 1; 0.2 0 0.8 1; 0.2 0 0.8 1; 0.2 0 0.8 1; 0.2 0 0.8 1"
+                                                />
+                                            </circle>
+
+                                            <rect id="i-body" x="47" y="50" width="6" height="25" rx="2" fill="currentColor" stroke="none">
+                                                <animate
+                                                    id="bodySquishHeight"
+                                                    attributeName="height"
+                                                    from="25" to="15"
+                                                    dur="0.3s" begin="indefinite" />
+                                                <animate
+                                                    id="bodySquishY"
+                                                    attributeName="y"
+                                                    from="50" to="60"
+                                                    dur="0.3s" begin="indefinite" />
+                                                <animate
+                                                    id="bodySquishWidth"
+                                                    attributeName="width"
+                                                    from="6" to="12"
+                                                    dur="0.3s" begin="indefinite" />
+                                                <animate
+                                                    id="bodySquishX"
+                                                    attributeName="x"
+                                                    from="47" to="44"
+                                                    dur="0.3s" begin="indefinite" />
+                                                <animate
+                                                    id="bodySquishRx"
+                                                    attributeName="rx"
+                                                    from="2" to="6"
+                                                    dur="0.3s" begin="indefinite" />
+
+                                                <animate
+                                                    id="bodyStraightenHeight"
+                                                    attributeName="height"
+                                                    from="15" to="25"
+                                                    dur="0.08s" begin="bodySquishHeight.end"
+                                                    fill="freeze"
+                                                    calcMode="spline" keySplines="0.2 0 0.8 1"
+                                                />
+                                                <animate
+                                                    id="bodyStraightenY"
+                                                    attributeName="y"
+                                                    from="60" to="50"
+                                                    dur="0.08s" begin="bodySquishY.end"
+                                                    fill="freeze"
+                                                    calcMode="spline" keySplines="0.2 0 0.8 1"
+                                                />
+                                                <animate
+                                                    id="bodyStraightenWidth"
+                                                    attributeName="width"
+                                                    from="12" to="6"
+                                                    dur="0.08s" begin="bodySquishWidth.end"
+                                                    fill="freeze"
+                                                    calcMode="spline" keySplines="0.2 0 0.8 1"
+                                                />
+                                                <animate
+                                                    id="bodyStraightenX"
+                                                    attributeName="x"
+                                                    from="44" to="47"
+                                                    dur="0.08s" begin="bodySquishX.end"
+                                                    fill="freeze"
+                                                    calcMode="spline" keySplines="0.2 0 0.8 1"
+                                                />
+                                                <animate
+                                                    id="bodyStraightenRx"
+                                                    attributeName="rx"
+                                                    from="6" to="2"
+                                                    dur="0.08s" begin="bodySquishRx.end"
+                                                    fill="freeze"
+                                                    calcMode="spline" keySplines="0.2 0 0.8 1"
+                                                />
+                                            </rect>
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="nav-label">About</span>
+                            <span class="kinetic-bar"></span>
+                        </a>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+
+        <!-- Main content area -->
+        <div class="main">
+            <div class="scroll-pane">
+                <!-- KBAs Tab Content -->
+                <section id="tab-kbas" class="tab active">
+                    <div class="p-5">
+                        
+                        <div class="toolbar mb-4" style="position: relative;">
+                            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                                 onclick="bridge.openDocumentationToSection('doc-kbas')"
+                                 title="Click for more information"
+                                 style="position: absolute; top: 0.15rem; right: 0.15rem;">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <button class="btn btn-primary" onclick="bridge.showAddKBA()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add
+                            </button>
+                            <button class="btn btn-secondary" onclick="bridge.showModifyKBA()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                Modify
+                            </button>
+                            <button class="btn btn-danger" onclick="bridge.deleteSelectedKBA()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                                Delete
+                            </button>
+                            <button class="btn btn-accent" onclick="bridge.shareSelectedKBA()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <circle cx="18" cy="5" r="3"/>
+                                    <circle cx="6" cy="12" r="3"/>
+                                    <circle cx="18" cy="19" r="3"/>
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                </svg>
+                                Share
+                            </button>
+                            <button class="btn btn-import" onclick="bridge.importKBAs()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Import
+                            </button>
+                        </div>
+
+                        <div class="filter-section mb-4">
+                            <label class="filter-label">Filter:</label>
+                            <input type="search" class="filter-input" placeholder="Filter..." oninput="bridge.filterKBAs(this.value)">
+                        </div>
+
+                        <div class="data-table">
+                            <table id="kbas-table">
+                                <thead>
+                                    <tr>
+                                        <th>Trigger</th>
+                                        <th>Replacement</th>
+                                        <th>Uses</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="kba-list">
+                                    <tr>
+                                        <td colspan="3" class="empty-state">No KBAs found. Click "Add KBA" to create your first one.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="detail-panel mt-4">
+                            <p class="detail-placeholder">Select a row to preview KBA details</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Remaps Tab Content -->
+                <section id="tab-remaps" class="tab">
+                    <div class="p-5">
+                        
+                        <div class="toolbar mb-4" style="position: relative;">
+                            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                                 onclick="bridge.openDocumentationToSection('doc-remaps')"
+                                 title="Click for more information"
+                                 style="position: absolute; top: 0.15rem; right: 0.15rem;">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <button class="btn btn-primary" onclick="bridge.showAddRemap()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add
+                            </button>
+                            <button class="btn btn-secondary" onclick="bridge.showModifyRemap()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                Modify
+                            </button>
+                            <button class="btn btn-danger" onclick="bridge.deleteSelectedRemap()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                                Delete
+                            </button>
+                            <button class="btn btn-accent" onclick="bridge.shareSelectedRemap()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <circle cx="18" cy="5" r="3"/>
+                                    <circle cx="6" cy="12" r="3"/>
+                                    <circle cx="18" cy="19" r="3"/>
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                </svg>
+                                Share
+                            </button>
+                            <!-- Import removed for Remaps per requirements -->
+                        </div>
+
+                        <div class="filter-section mb-4">
+                            <label class="filter-label">Filter:</label>
+                            <input type="search" class="filter-input" placeholder="Filter..." oninput="bridge.filterRemaps(this.value)">
+                        </div>
+
+                        <div class="data-table">
+                            <table id="remaps-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Trigger</th>
+                                        <th>Action</th>
+                                        <th>Uses</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="remap-list">
+                                    <tr>
+                                        <td colspan="4" class="empty-state">No remaps configured. Click "Add Remap" to create your first one.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div id="remap-detail-panel" class="detail-panel mt-4">
+                            <p class="detail-placeholder">Select a row to preview remap details</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAL Tab Content -->
+                <section id="tab-pal" class="tab">
+                    <div class="p-5">
+                        
+                        <div class="toolbar mb-4" style="position: relative;">
+                            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                                 onclick="bridge.openDocumentationToSection('doc-pal')"
+                                 title="Click for more information"
+                                 style="position: absolute; top: 0.15rem; right: 0.15rem;">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <button class="btn btn-primary" onclick="bridge.showAddPAL()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add
+                            </button>
+                            <button class="btn btn-secondary" onclick="bridge.showModifyPAL()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                Modify
+                            </button>
+                            <button class="btn btn-danger" onclick="bridge.deleteSelectedPAL()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                                Delete
+                            </button>
+                            <button class="btn btn-accent" onclick="bridge.shareSelectedPAL()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                    <circle cx="18" cy="5" r="3"/>
+                                    <circle cx="6" cy="12" r="3"/>
+                                    <circle cx="18" cy="19" r="3"/>
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                </svg>
+                                Share
+                            </button>
+                        </div>
+
+                        <div class="filter-section mb-4">
+                            <label class="filter-label">Filter:</label>
+                            <input type="search" class="filter-input" placeholder="Filter..." oninput="bridge.filterPALs(this.value)">
+                        </div>
+
+                        <div class="data-table">
+                            <table id="pal-table">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Name</th>
+                                        <th>Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pal-list">
+                                    <tr>
+                                        <td colspan="3" class="empty-state">No PAL items found. Click "Add" to create your first one.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== For FUTURE SHARING FEATURE - DO NOT DELETE ========== -->
+                <!-- Sharing Tab Content -->
+                <!-- <section id="tab-sharing" class="tab">
+                    <div class="p-5">
+                        <div class="card" style="position: relative;">
+                            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                                 onclick="bridge.openDocumentationToSection('doc-sharing')"
+                                 title="Click for more information"
+                                 style="position: absolute; top: 1rem; right: 1rem;">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <h2 class="text-lg font-medium mb-3">Knowledge Base Sharing</h2>
+                            <p class="text-muted mb-4">Share your KBAs and remaps with team members through a shared folder.</p>
+                            
+                            <div class="form-group">
+                                <label for="share-path">Shared Folder Path</label>
+                                <input type="text" id="share-path" class="input-field" placeholder="\\server\shared\penpal" />
+                            </div>
+                            
+                            <div class="button-group mt-4">
+                                <button class="btn btn-secondary" onclick="bridge.testSharePath()">Test Connection</button>
+                                <button class="btn btn-primary" onclick="bridge.saveSharePath()">Save Settings</button>
+                            </div>
+                        </div>
+                    </div>
+                </section> -->
+                <!-- ========== END FUTURE SHARING FEATURE ========== -->
+
+                <!-- Stats Tab Content -->
+                <section id="tab-stats" class="tab">
+                    <div class="p-5">
+                        
+                        <div class="stats-controls mb-4" style="display: flex; justify-content: space-between; align-items: center;">
+                            <select id="stats-range" class="select-field" onchange="bridge.updateStatsRange(this.value)">
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="all" selected>All Time</option>
+                            </select>
+                            <div class="text-sm text-muted" id="stats-last-updated">Last updated: Never</div>
+                        </div>
+
+                        <!-- Productivity Summary -->
+                        <h2 class="text-lg font-medium mb-3">Productivity Summary</h2>
+                        <div class="stats-grid mb-6">
+                            <div class="stat-card">
+                                <h3 class="stat-label">Time Saved</h3>
+                                <div class="stat-value" id="stat-time-saved">0h 0m</div>
+                                <div class="text-sm text-muted mt-1">with PENPal</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3 class="stat-label">Characters Saved</h3>
+                                <div class="stat-value" id="stat-chars-saved">0</div>
+                                <div class="text-sm text-muted mt-1">Via text expansion</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3 class="stat-label">Quick Shares</h3>
+                                <div class="stat-value" id="stat-quickshare-count">0</div>
+                                <div class="text-sm text-muted mt-1">Saved ~<span id="stat-quickshare-time">0</span> minutes</div>
+                            </div>
+                        </div>
+
+                        <!-- Usage Statistics -->
+                        <h2 class="text-lg font-medium mb-3">Usage Statistics</h2>
+                        <div class="stats-grid mb-6">
+                            <div class="stat-card">
+                                <h3 class="stat-label">KBA Expansions</h3>
+                                <div class="stat-value" id="stat-kba-usage">0</div>
+                                <div class="text-sm text-muted mt-1">Total: <span id="stat-kba-total">0</span> KBAs</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3 class="stat-label">Remap Triggers</h3>
+                                <div class="stat-value" id="stat-remap-usage">0</div>
+                                <div class="text-sm text-muted mt-1">Total: <span id="stat-remap-total">0</span> Remaps</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3 class="stat-label">PAL Launches</h3>
+                                <div class="stat-value" id="stat-pal-usage">0</div>
+                                <div class="text-sm text-muted mt-1">Total: <span id="stat-pal-total">0</span> Items</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Tools Tab Content -->
+                <section id="tab-tools" class="tab">
+                    <div class="p-5">
+                        <!-- Tools Section -->
+                        <h2 class="text-xl font-medium mb-4">Tools</h2>
+                        <div class="tools-grid mb-6">
+                            <div class="card">
+                                <h2 class="text-lg font-medium mb-3">Export to AutoHotkey</h2>
+                                <p class="text-muted mb-4">Export your KBAs/remaps as AutoHotkey scripts.</p>
+                                <button class="btn btn-primary w-full" onclick="bridge.exportToAHK()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    Export to AHK Files
+                                </button>
+                            </div>
+
+                            <div class="card">
+                                <h2 class="text-lg font-medium mb-3">Standardize KBAs</h2>
+                                <p class="text-muted mb-4">Standardize all your KBAs to a consistent format.</p>
+                                <button class="btn btn-primary w-full" onclick="bridge.showStandardizeDialog()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                    </svg>
+                                    Standardize KBAs
+                                </button>
+                            </div>
+
+                            <div class="card">
+                                <h2 class="text-lg font-medium mb-3">Find Duplicates</h2>
+                                <p class="text-muted mb-4">Find and remove duplicate KBA triggers.</p>
+                                <button class="btn btn-primary w-full" onclick="bridge.findDuplicateKBAs()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                    Find Duplicates
+                                </button>
+                            </div>
+
+                            <div class="card">
+                                <h2 class="text-lg font-medium mb-3">Find & Replace</h2>
+                                <p class="text-muted mb-4">Find and replace text across all KBAs.</p>
+                                <button class="btn btn-primary w-full" onclick="bridge.showFindReplaceDialog()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="m21 21-4.35-4.35"/>
+                                        <path d="M11 8v6"/>
+                                        <path d="M8 11h6"/>
+                                    </svg>
+                                    Find & Replace
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Features Section -->
+                        <h2 class="text-xl font-medium mb-4" style="margin-top: 2rem;">Advanced Features</h2>
+                        <div class="tools-grid" style="margin-top: 2rem;">
+                            <div class="card" style="position: relative;">
+                                <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                                     onclick="bridge.openDocumentationToSection('doc-radial-menu')"
+                                     title="Click for more information"
+                                     style="position: absolute; top: 1rem; right: 1rem;">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="16" x2="12" y2="12"/>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                </svg>
+                                <h2 class="text-lg font-medium mb-3">Client Hub</h2>
+                                <p class="text-muted mb-4">An 8-slot radial menu with 6 dedicated slots for client information (Customer ID, Account Numbers, Email, etc.) and 2 slots for general copy/paste. Activated by right-click hold or CapsLock+C.</p>
+                                <button id="toggle-radial-menu-btn" class="btn btn-primary w-full" onclick="bridge.toggleRadialMenu()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <line x1="12" y1="2" x2="12" y2="4"/>
+                                        <line x1="12" y1="20" x2="12" y2="22"/>
+                                        <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/>
+                                        <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+                                        <line x1="2" y1="12" x2="4" y2="12"/>
+                                        <line x1="20" y1="12" x2="22" y2="12"/>
+                                        <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/>
+                                        <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+                                    </svg>
+                                    <span id="toggle-radial-menu-text">Enable Client Hub</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Tab Content -->
+                <section id="tab-settings" class="tab">
+                    <div class="p-5">
+                        
+                        <!-- Features Section -->
+                        <div class="card mb-4">
+                            <h2 class="text-lg font-medium mb-4">Features</h2>
+                            <div class="grid gap-3">
+                                <div class="grid" style="grid-template-columns: 250px 1fr; gap: 3rem; align-items: center;">
+                                    <div class="setting-row">
+                                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <input type="checkbox" id="enable-palsearch-shortcut" onchange="bridge.setSetting('enablePALSearchShortcut', this.checked)">
+                                            <span>Enable PALSearch Shortcut</span>
+                                        </label>
+                                    </div>
+                                    <div class="text-sm text-muted">
+                                        <strong>(CapsLock + Space)</strong> Open PALSearch quick launcher
+                                    </div>
+                                </div>
+                                
+                                <div class="grid" style="grid-template-columns: 250px 1fr; gap: 3rem; align-items: center;">
+                                    <div class="setting-row">
+                                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <input type="checkbox" id="enable-penpal-shortcut" onchange="bridge.setSetting('enablePenPalShortcut', this.checked)">
+                                            <span>Enable PENPal Shortcut</span>
+                                        </label>
+                                    </div>
+                                    <div class="text-sm text-muted">
+                                        <strong>(CapsLock + P)</strong> Quickly show/hide PenPAL
+                                    </div>
+                                </div>
+                                
+                                <div class="grid" style="grid-template-columns: 250px 1fr; gap: 3rem; align-items: center;">
+                                    <div class="setting-row">
+                                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <input type="checkbox" id="enable-quick-add-kba" onchange="bridge.setSetting('enableQuickAddKba', this.checked)">
+                                            <span>Enable Quick Add KBA</span>
+                                        </label>
+                                    </div>
+                                    <div class="text-sm text-muted">
+                                        <strong>(CapsLock + A)</strong> Quickly add a new KBA
+                                    </div>
+                                </div>
+                                
+                                <div class="grid" style="grid-template-columns: 250px 1fr; gap: 3rem; align-items: center;">
+                                    <div class="setting-row">
+                                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <input type="checkbox" id="enable-quick-add-remap" onchange="bridge.setSetting('enableQuickAddRemap', this.checked)">
+                                            <span>Enable Quick Add Remap</span>
+                                        </label>
+                                    </div>
+                                    <div class="text-sm text-muted">
+                                        <strong>(CapsLock + R)</strong> Quickly add a new Remap
+                                    </div>
+                                </div>
+                                
+                                <div class="grid" style="grid-template-columns: 250px 1fr; gap: 3rem; align-items: center;">
+                                    <div class="setting-row">
+                                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <input type="checkbox" id="enable-quick-theme-switch" onchange="bridge.setSetting('enableQuickThemeSwitch', this.checked)">
+                                            <span>Enable Quick Theme Switch</span>
+                                        </label>
+                                    </div>
+                                    <div class="text-sm text-muted">
+                                        <strong>(CapsLock + T)</strong> Quickly switch themes
+                                    </div>
+                                </div>
+                                
+                                <div class="grid" style="grid-template-columns: 250px 1fr; gap: 3rem; align-items: center;">
+                                    <div class="setting-row">
+                                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <input type="checkbox" id="open-at-launch" onchange="bridge.setSetting('openAtLaunch', this.checked)">
+                                            <span>Open PENPal at Launch</span>
+                                        </label>
+                                    </div>
+                                    <div class="text-sm text-muted">
+                                        Start PenPAL automatically when you log in
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Appearance Section -->
+                        <div class="card mb-4">
+                            <h2 class="text-lg font-medium mb-4">Appearance</h2>
+                            <div class="setting-row">
+                                <label>Theme</label>
+                                <select id="theme-select" class="select-field" onchange="bridge.setTheme(this.value)">
+                                    <option value="schwab-pro">Schwab Pro</option>
+                                    <option value="aurora">Aurora</option>
+                                    <option value="minimalist-dark">Minimalist Dark</option>
+                                    <option value="minimalist-light">Minimalist Light</option>
+                                    <option value="retro-16">Retro 16-bit</option>
+                                    <option value="cyber-neon">Cyber Neon</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Updates Section -->
+                        <div class="card mb-4">
+                            <h2 class="text-lg font-medium mb-4">Updates</h2>
+                            <div class="grid gap-3">
+                                <div class="grid" style="grid-template-columns: 250px 1fr; gap: 3rem; align-items: center;">
+                                    <div class="setting-row">
+                                        <span id="current-version" class="text-sm">Current version: 1.0.0</span>
+                                    </div>
+                                    <div class="text-sm text-muted">
+                                        Installed version of PENPal
+                                    </div>
+                                </div>
+                                
+                                <div class="grid" style="grid-template-columns: 250px 1fr; gap: 3rem; align-items: center;">
+                                    <div class="setting-row">
+                                        <button class="btn btn-secondary" id="btn-check-updates-now" onclick="bridge.checkForUpdatesNow()">
+                                            Check for Updates Now
+                                        </button>
+                                    </div>
+                                    <div class="text-sm text-muted">
+                                        Manually check for new versions
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Section -->
+                        <div class="card">
+                            <h2 class="text-lg font-medium mb-4">Advanced</h2>
+                            <div class="setting-row">
+                                <button class="btn btn-secondary" onclick="bridge.openDevTools()">Open Developer Tools</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Help Tab Content -->
+                <section id="tab-help" class="tab">
+                    <div class="p-5">
+                        
+                        <div class="card">
+                            <h3 class="font-medium mb-2">Getting Started</h3>
+                            <p class="text-muted">PENPal automates repetitive tasks through text expansions, keyboard shortcuts, and quick-launch actions.</p>
+                            
+                            <div class="help-section mt-4">
+                                <h3 class="font-medium mb-2">KBAs</h3>
+                                <p class="text-muted">Text shortcuts that automatically expand into longer text.</p>
+                            </div>
+
+                            <div class="help-section mt-4">
+                                <h3 class="font-medium mb-2">Remaps</h3>
+                                <p class="text-muted">Reassign keyboard shortcuts to different actions.</p>
+                            </div>
+
+                            <div class="help-section mt-4">
+                                <h3 class="font-medium mb-2">PALSearch</h3>
+                                <p class="text-muted">Quick-launch interface (CapsLock+Space) for instant access to apps, URLs, and actions.</p>
+                            </div>
+
+                            <div class="help-section mt-4">
+                                <h3 class="font-medium mb-4">Support</h3>
+                                <div class="flex gap-3" style="flex-wrap: wrap;">
+                                    <button class="btn btn-secondary" onclick="bridge.openDocumentation()">View Documentation</button>
+                                    <button class="btn btn-secondary" onclick="bridge.openSupportModal('bug')">Report a Bug</button>
+                                    <button class="btn btn-secondary" onclick="bridge.openSupportModal('feedback')">Give Feedback</button>
+                                    <button class="btn btn-secondary" onclick="bridge.openSupportModal('feature')">Request a Feature</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Tab Content -->
+                <section id="tab-profile" class="tab">
+                    <div class="p-5">
+                        <div class="card mb-4">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+                                <div>
+                                    <h2 class="text-lg font-medium">Profile Information</h2>
+                                    <p class="text-sm" id="profile-edit-hint" style="color: var(--color-primary); display: none; margin-top: 4px;">✏️ Editing enabled - make your changes below</p>
+                                </div>
+                                <button type="button" class="btn btn-primary" id="profile-edit-toggle">Edit</button>
+                            </div>
+                            <p class="text-sm text-muted mb-4">Manage your personal information and preferences.</p>
+                            
+                            <form id="profile-form">
+                                <!-- Profile Photo -->
+                                <div class="form-group" style="text-align: center; margin-bottom: var(--space-6);">
+                                    <div style="position: relative; display: inline-block;">
+                                        <div id="profile-photo-container" style="width: 120px; height: 120px; border-radius: 50%; background: var(--color-surface-3); border: 3px solid var(--color-border); display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 auto; transition: border-color 0.2s ease;">
+                                            <img id="profile-photo-preview" src="" alt="Profile Photo" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                                            <svg id="profile-photo-placeholder" viewBox="0 0 24 24" style="width: 48px; height: 48px; color: var(--color-text-muted);" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="12" cy="7" r="4"></circle>
+                                            </svg>
+                                        </div>
+                                        <button type="button" id="profile-photo-upload-btn" class="btn btn-sm btn-primary" style="position: absolute; bottom: 0; right: -4px; border-radius: 50%; width: 36px; height: 36px; padding: 0; display: none;">
+                                            <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                                <circle cx="12" cy="13" r="4"></circle>
+                                            </svg>
+                                        </button>
+                                        <button type="button" id="profile-photo-remove-btn" class="btn btn-sm btn-danger" style="position: absolute; top: 0; right: -4px; border-radius: 50%; width: 32px; height: 32px; padding: 0; display: none;">
+                                            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" stroke-width="2.5">
+                                                <path d="M18 6L6 18M6 6l12 12"></path>
+                                            </svg>
+                                        </button>
+                                        <input type="file" id="profile-photo-input" accept="image/*" style="display: none;">
+                                    </div>
+                                    <small class="text-muted" style="display: block; margin-top: var(--space-2);">Click Edit to add a profile photo</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="profile-name">Name</label>
+                                    <input type="text" id="profile-name" class="input-field" placeholder="Your Name" readonly />
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="profile-email">Email</label>
+                                    <input type="email" id="profile-email" class="input-field" placeholder="your.email@example.com" readonly />
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="profile-team-code">Team Code</label>
+                                    <input type="text" id="profile-team-code" class="input-field" placeholder="Your Team Code" readonly />
+                                    <small class="text-muted">Used for team sharing and collaboration</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="profile-department">Department</label>
+                                    <input type="text" id="profile-department" class="input-field" placeholder="Your Department" readonly />
+                                </div>
+                                
+                                <div class="form-group mb-0">
+                                    <label for="profile-phone">Phone Number</label>
+                                    <input type="tel" id="profile-phone" class="input-field" placeholder="(555) 123-4567" readonly />
+                                </div>
+                                
+                                <div class="modal-actions" id="profile-actions" style="padding-top: var(--space-5); border-top: 1px solid var(--color-border); margin-top: var(--space-5); display: none;">
+                                    <button type="button" class="btn" id="profile-cancel">Cancel</button>
+                                    <button type="submit" class="btn btn-primary" id="profile-save">Save Profile</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- About Tab Content -->
+                <section id="tab-about" class="tab">
+                    <div class="p-5">
+                        
+                        <div class="card mb-4" style="padding: var(--space-4);">
+                            <div style="text-align: center; margin-bottom: var(--space-3);">
+                                <svg width="60" height="60" viewBox="10 5 80 70" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto;">
+                                    <!-- PAL Robot Body -->
+                                    <g id="about-pal-robot">
+                                        <rect x="20" y="25" width="60" height="40" rx="10" fill="currentColor" opacity="0.6"/>
+                                        <!-- Robot Arms -->
+                                        <path d="M 20 34 L 20 56 C 18 57 15 55 15 52 L 15 38 C 15 35 18 33 20 34 Z" fill="currentColor" opacity="0.6"/>
+                                        <path d="M 80 34 L 80 56 C 82 57 85 55 85 52 L 85 38 C 85 35 82 33 80 34 Z" fill="currentColor" opacity="0.6"/>
+                                        <!-- Robot Head Base -->
+                                        <rect x="40" y="20" width="20" height="8" rx="4" fill="currentColor" opacity="0.6"/>
+                                        
+                                        <!-- Antenna -->
+                                        <path d="M 50 20 Q 60 5 70 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="70" cy="10" r="4" fill="currentColor" stroke="currentColor" stroke-width="1"/>
+                                        
+                                        <!-- Face Display -->
+                                        <rect x="28" y="32" width="44" height="26" rx="6" fill="white" opacity="0.95"/>
+                                        
+                                        <!-- Robot Eyes -->
+                                        <g id="about-pal-robot-eyes" fill="currentColor">
+                                            <rect x="37" y="40" width="6" height="10" rx="3"/>
+                                            <rect x="57" y="40" width="6" height="10" rx="3"/>
+                                        </g>
+                                    </g>
+                                </svg>
+                                <h2 class="text-lg font-bold" style="margin-top: var(--space-3);">P.E.N.P.A.L.</h2>
+                                <p class="text-muted text-sm">Productivity Enhancement Node and Personal Autohotkey Librarian</p>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <h3 class="font-medium text-lg mb-3">Why PENPal?</h3>
+                            <p class="text-muted">
+                                PENPal transforms your workflow by automating repetitive tasks. With just a few keystrokes, manage text expansions, keyboard shortcuts, and quick-launch actions in real time.
+                            </p>
+                        </div>
+
+                        <div class="card mb-4">
+                            <h3 class="font-medium text-lg mb-3">Creator</h3>
+                            <p class="text-muted">
+                                Developed by <strong>Will Womack (EPI1 - Dedicated ECG)</strong> to make your work day easier, faster, and more productive.
+                            </p>
+                        </div>
+
+                        <div class="card mb-4">
+                            <h3 class="font-medium text-lg mb-3">The Road Ahead</h3>
+                            <p class="text-muted mb-2">
+                                PENPal is continuously evolving! Share your feedback to help shape future features:
+                            </p>
+                            <ul style="list-style: disc; padding-left: 1.5rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 0;">
+                                <li><strong>Enhanced Sharing</strong> - Team and department-level sync</li>
+                                <li><strong>Advanced PAL Actions</strong> - Sophisticated automation workflows</li>
+                                <li><strong>Team Collaboration</strong> - Discover and share workflows</li>
+                                <li><strong>Enhanced Analytics</strong> - Deeper productivity insights</li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <div style="text-align: center; padding: var(--space-3); background: var(--color-surface-2); border-radius: var(--radius-md);">
+                                <p class="text-muted">
+                                    Thank you for using PENPal!<br>
+                                    PAL, do you want to say a quick word before we go?
+                                    <br><br>
+                                    <span style="color: var(--color-text); font-weight: 700;">Pal: Beep Boop Beep ::excited trilling::</span>
+                                    <br><br>
+                                    Well said! We both hope you enjoy using PENPal and are excited to get to work!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add KBA Modal -->
+    <div id="modal-add-kba" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="add-kba-title">
+            <div class="modal-header">
+                <h2 id="add-kba-title" class="text-lg font-medium">Add KBA</h2>
+            </div>
+            <form id="form-add-kba" class="modal-body">
+                <div class="form-group">
+                    <label for="add-kba-trigger">Trigger</label>
+                    <input type="text" id="add-kba-trigger" class="input-field" placeholder="Make sure to start your trigger with ; (ex: ;test)" required />
+                </div>
+                <div class="form-group">
+                    <label for="add-kba-replacement">Replacement Text</label>
+                    <textarea id="add-kba-replacement" class="textarea-field" placeholder="Add your replacement text here" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="add-kba-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete KBA Confirmation Modal -->
+    <div id="modal-delete-kba" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-kba-title">
+            <div class="modal-header">
+                <h2 id="delete-kba-title" class="text-lg font-medium">Delete KBA</h2>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Are you sure you want to delete this KBA?</p>
+                <div class="card mb-4" style="background: var(--color-surface-2);">
+                    <div class="form-group mb-2">
+                        <label class="text-xs">Trigger:</label>
+                        <div class="font-mono text-sm" id="delete-kba-trigger"></div>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="text-xs">Replacement:</label>
+                        <div class="font-mono text-sm" id="delete-kba-replacement" style="white-space: pre-wrap; word-wrap: break-word; overflow-wrap: break-word;"></div>
+                    </div>
+                </div>
+                <p class="text-sm text-muted">This action cannot be undone.</p>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="delete-kba-cancel">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="delete-kba-confirm">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Modify Remap Modal -->
+    <div id="modal-add-remap" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="add-remap-title">
+            <div class="modal-header" style="text-align:center;">
+                <h2 id="add-remap-title" class="text-lg font-medium" style="margin:0 auto;">Add Remap</h2>
+            </div>
+            <form id="form-add-remap" class="modal-body">
+                <div class="grid two-col gap-4">
+                    <div class="form-group">
+                        <label for="add-remap-name">Name</label>
+                        <input type="text" id="add-remap-name" class="input-field" placeholder="Custom Remap" />
+                    </div>
+                    <div class="form-group">
+                          <label for="add-remap-action-type">Action Type</label>
+                          <select id="add-remap-action-type" class="input-field">
+                              <option value="keys">Keyboard/Mouse Shortcut</option>
+                              <option value="app">Open/Focus Application</option>
+                              <option value="url">Open URL</option>
+                          </select>
+                    </div>
+                </div>
+
+                <div class="modal-divider-h"></div>
+
+                <div class="remap-two-col">
+                    <div class="form-group">
+                        <label for="add-remap-source">Trigger Chord</label>
+                        <input type="text" id="add-remap-source" class="input-field" placeholder="Record your Input (ex: ctrl+v)" readonly />
+                        <div class="btn-row">
+                            <button type="button" class="btn btn-primary" id="btn-record-source">Record Input</button>
+                            <button type="button" class="btn" id="btn-clear-source">Clear Input</button>
+                        </div>
+                    </div>
+                    <div class="modal-divider-v"></div>
+                    <div class="form-group" id="remap-action-keys" style="display: none;">
+                        <label for="add-remap-target">Action: Send Chord</label>
+                        <input type="text" id="add-remap-target" class="input-field" placeholder="Record your Output (ex: ctrl+shift+v)" />
+                        <div class="btn-row">
+                            <button type="button" class="btn btn-primary" id="btn-record-target">Record Input</button>
+                            <button type="button" class="btn" id="btn-clear-target">Clear Input</button>
+                        </div>
+                    </div>
+                    <div class="form-group" id="remap-action-app" style="display: none;">
+                        <label for="add-remap-app">Action: Open/Focus App</label>
+                        <select id="add-remap-app" class="input-field">
+                            <option value="">Select Application</option>
+                            <option value="bzsm.exe">BlueZone</option>
+                            <option value="calc.exe">Calculator</option>
+                            <option value="chrome.exe">Chrome</option>
+                            <option value="ClientCentral.exe">Client Central</option>
+                            <option value="Clock" data-title="Clock">Clock</option>
+                            <option value="explorer.exe">File Explorer</option>
+                            <option value="msedge.exe">Microsoft Edge</option>
+                            <option value="ms-teams.exe">Microsoft Teams</option>
+                            <option value="EXCEL.EXE">MS Excel</option>
+                            <option value="mspaint.exe">MS Paint</option>
+                            <option value="WINWORD.EXE">MS Word</option>
+                            <option value="Notepad.exe">NotePad</option>
+                            <option value="arsgui.exe">OnDemand</option>
+                            <option value="ONENOTE.EXE">OneNote</option>
+                            <option value="POWERPNT.EXE">Power Point</option>
+                            <option value="SnippingTool.exe">Snipping Tool</option>
+                            <option value="thinkorswim.exe">Think or Swim</option>
+                            <option value="thinkorswim_admin.exe">Think or Swim (Admin)</option>
+                            <option value="ZSATray.exe">Zscaler</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="remap-action-url" style="display: none;">
+                        <label for="add-remap-url">Action: Open URL</label>
+                        <input type="text" id="add-remap-url" class="input-field" placeholder="ex: https://example.com" />
+                    </div>
+                </div>
+
+                <div class="modal-divider-h"></div>
+
+                <div class="modal-footer-line">
+                    <label class="inline-flex items-center gap-2">
+                        <input type="checkbox" id="add-remap-enabled" checked />
+                        <span>Enabled</span>
+                    </label>
+                    <div class="text-muted text-sm" id="add-remap-status" aria-live="polite" style="flex:1; text-align:center;"></div>
+                    <div class="actions">
+                        <button type="button" class="btn" id="add-remap-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Modify PAL Item Modal -->
+    <div id="modal-add-pal" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-pal-title">
+            <div class="modal-header">
+                <h2 id="modal-pal-title" class="text-lg font-medium">Add PAL Item</h2>
+            </div>
+            <form id="form-add-pal" class="modal-body">
+                <input type="hidden" id="pal-id" />
+                
+                <div class="form-group">
+                    <label for="pal-type">Type</label>
+                    <select id="pal-type" class="input-field" required onchange="bridge.updatePALFormFields()">
+                        <option value="">Select Type</option>
+                        <option value="app">Application</option>
+                        <option value="jw">Jumpword</option>
+                        <option value="url">URL</option>
+                    </select>
+                    <small class="text-muted">Select the type of PAL item you want to add</small>
+                </div>
+
+                <div class="modal-divider-h"></div>
+
+                <!-- Dynamic fields container - populated by JavaScript based on type -->
+                <div id="pal-dynamic-fields"></div>
+
+                <div class="modal-divider-h"></div>
+
+                <div class="form-group">
+                    <label for="pal-name">Name</label>
+                    <input type="text" id="pal-name" class="input-field" placeholder="Name for PALSearch" />
+                    <small class="text-muted">The name that you will search for in PALSearch to find this action.</small>
+                </div>
+
+                <div id="pal-error-message" class="text-danger" style="display: none; margin-top: 1rem;"></div>
+
+                <div class="modal-divider-h"></div>
+
+                <div class="modal-footer-line">
+                    <label class="inline-flex items-center gap-2">
+                        <input type="checkbox" id="pal-enabled" checked />
+                        <span>Enabled</span>
+                    </label>
+                    <div class="actions">
+                        <button type="button" class="btn" id="pal-cancel" onclick="bridge.closeModal('modal-add-pal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Remap Confirmation Modal -->
+    <div id="modal-delete-remap" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-remap-title">
+            <div class="modal-header">
+                <h2 id="delete-remap-title" class="text-lg font-medium">Delete Remap</h2>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Are you sure you want to delete this remap?</p>
+                <div class="card mb-4" style="background: var(--color-surface-2);">
+                    <div class="form-group mb-2">
+                        <label class="text-xs">Source Chord:</label>
+                        <div class="font-mono text-sm" id="delete-remap-source"></div>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="text-xs">Target Keys:</label>
+                        <div class="font-mono text-sm" id="delete-remap-target" style="white-space: pre-wrap;"></div>
+                    </div>
+                </div>
+                <p class="text-sm text-muted">This action cannot be undone.</p>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="delete-remap-cancel">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="delete-remap-confirm">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Picker Modal -->
+    <div id="modal-app-picker" class="overlay hidden" aria-hidden="true">
+        <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="app-picker-title">
+            <div class="modal-header">
+                <h2 id="app-picker-title" class="text-lg font-medium">Select Application</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group mb-4">
+                    <input type="search" id="app-picker-search" class="input-field" placeholder="Search applications..." />
+                </div>
+                
+                <div class="data-table" style="max-height: 400px; overflow-y: auto;">
+                    <table id="sharing-table">
+                        <thead>
+                            <tr>
+                                <th>Application</th>
+                                <th>Source</th>
+                            </tr>
+                        </thead>
+                        <tbody id="app-picker-list">
+                            <tr>
+                                <td colspan="2" class="empty-state">Loading applications...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="modal-actions mt-4">
+                    <button type="button" class="btn" id="app-picker-cancel">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="app-picker-select">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Find EXE Modal -->
+    <div id="modal-find-exe-help" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="find-exe-help-title">
+            <div class="modal-header">
+                <h2 id="find-exe-help-title" class="text-lg font-medium">How to Find an Application's .exe Name</h2>
+            </div>
+            <div class="modal-body">
+                <p class="mb-3">Here's the easiest way to find an application's executable name:</p>
+                
+                <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                    <h3 class="font-medium mb-2">Method 1: Task Manager</h3>
+                    <ol class="text-muted" style="padding-left: 1.5rem; margin: 0;">
+                        <li>Open the application you want to find</li>
+                        <li>Press <code>Ctrl+Shift+Esc</code> to open Task Manager</li>
+                        <li>Find the application in the list</li>
+                        <li>Right-click it and select "Go to details"</li>
+                        <li>The name shown in the Details tab is the .exe name (e.g., <code>chrome.exe</code>)</li>
+                    </ol>
+                </div>
+                
+                <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                    <h3 class="font-medium mb-2">Method 2: Desktop Shortcut</h3>
+                    <ol class="text-muted" style="padding-left: 1.5rem; margin: 0;">
+                        <li>Right-click the application's desktop shortcut or Start Menu entry</li>
+                        <li>Select "Properties"</li>
+                        <li>Look at the "Target" field</li>
+                        <li>The filename at the end is the .exe name (e.g., <code>WINWORD.EXE</code>)</li>
+                    </ol>
+                </div>
+                
+                <div class="modal-actions mt-4">
+                    <button type="button" class="btn btn-primary" id="find-exe-help-close">Got it</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Find Duplicates Modal -->
+    <div id="modal-find-duplicates" class="overlay hidden" aria-hidden="true">
+        <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="find-duplicates-title">
+            <div class="modal-header">
+                <h2 id="find-duplicates-title" class="text-lg font-medium">Duplicate KBAs Found</h2>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <p class="mb-2" id="duplicate-progress">Duplicate <span id="duplicate-current">1</span> of <span id="duplicate-total">1</span></p>
+                    <p class="text-muted text-sm">Both KBAs use the same trigger: <code id="duplicate-trigger"></code></p>
+                </div>
+                
+                <p class="text-sm text-muted mb-3">Click a card to select which KBA to keep:</p>
+                
+                <div class="duplicate-cards-container mb-4">
+                    <div class="duplicate-card card p-3" id="duplicate-card-1" data-kba="1">
+                        <h3 class="font-medium mb-3">Option 1</h3>
+                        <div class="form-group mb-2">
+                            <label class="text-xs text-muted">Trigger:</label>
+                            <div class="font-mono text-sm" id="duplicate-kba1-trigger"></div>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="text-xs text-muted">Replacement:</label>
+                            <div class="font-mono text-sm p-2 bg-surface-2 rounded" id="duplicate-kba1-replacement" style="white-space: pre-wrap; max-height: 120px; overflow-y: auto;"></div>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="text-xs text-muted">Tags:</label>
+                            <div class="text-sm" id="duplicate-kba1-tags"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="duplicate-card card p-3" id="duplicate-card-2" data-kba="2">
+                        <h3 class="font-medium mb-3">Option 2</h3>
+                        <div class="form-group mb-2">
+                            <label class="text-xs text-muted">Trigger:</label>
+                            <div class="font-mono text-sm" id="duplicate-kba2-trigger"></div>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="text-xs text-muted">Replacement:</label>
+                            <div class="font-mono text-sm p-2 bg-surface-2 rounded" id="duplicate-kba2-replacement" style="white-space: pre-wrap; max-height: 120px; overflow-y: auto;"></div>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="text-xs text-muted">Tags:</label>
+                            <div class="text-sm" id="duplicate-kba2-tags"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="find-duplicates-skip">Skip</button>
+                    <button type="button" class="btn" id="find-duplicates-cancel">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="find-duplicates-keep" disabled>Keep Selected</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Standardize KBAs Modal -->
+    <div id="modal-standardize-kbas" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="standardize-kbas-title">
+            <div class="modal-header">
+                <h2 id="standardize-kbas-title" class="text-lg font-medium">Standardize KBAs Format</h2>
+            </div>
+            <div class="modal-body">
+                <p class="mb-4">Do you want a space after the replacement text when you use a KBA?</p>
+                
+                <div class="form-group mb-4">
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="standardize-spacing" value="with-space" checked>
+                            <div>
+                                <div class="font-medium">With Space After</div>
+                                <div class="text-sm text-muted mt-2">
+                                    When you type: <code>;test</code><br>
+                                    Result: <code>This is a test </code> (with space)
+                                </div>
+                            </div>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="standardize-spacing" value="no-space">
+                            <div>
+                                <div class="font-medium">No Space After</div>
+                                <div class="text-sm text-muted mt-2">
+                                    When you type: <code>;test</code><br>
+                                    Result: <code>This is a test</code> (no space)
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <p class="text-sm text-muted mb-4">This will update all KBAs in your database to use the selected format. The process cannot be undone.</p>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="standardize-kbas-cancel">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="standardize-kbas-confirm">Standardize All KBAs</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Documentation Modal -->
+    <div id="modal-documentation" class="overlay hidden" aria-hidden="true">
+        <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="documentation-title" style="max-height: 92vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2 id="documentation-title" class="text-lg font-medium">PENPal Documentation</h2>
+            </div>
+            <div class="modal-body" style="max-height: calc(92vh - 120px); overflow-y: auto;">
+                <!-- Table of Contents -->
+                <div class="card mb-4" style="background: var(--color-surface-2); padding: 1rem;">
+                    <h3 class="font-medium mb-3">Table of Contents</h3>
+                    <div style="display: grid; gap: 0.5rem;">
+                        <!-- Welcome to PENPal -->
+                        <div>
+                            <div class="doc-section-header" onclick="bridge.toggleDocSection('welcome')" style="display: flex; align-items: center; justify-content: space-between; padding: 0.5rem; cursor: pointer; border-radius: 4px; background: var(--color-surface-3); transition: background 0.2s;">
+                                <span class="font-medium" style="color: var(--color-primary);">Welcome to PENPal</span>
+                                <svg id="doc-arrow-welcome" style="width: 16px; height: 16px; transition: transform 0.2s; color: var(--color-primary); transform: rotate(-90deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <ul id="doc-section-welcome" style="list-style: none; padding-left: 1rem; display: none; gap: 0.25rem; margin-top: 0.5rem;">
+                                <li><a href="#doc-intro" style="color: var(--color-primary); text-decoration: none;">What is PENPal?</a></li>
+                                <li><a href="#doc-getting-started" style="color: var(--color-primary); text-decoration: none;">Getting Started</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div>
+                            <div class="doc-section-header" onclick="bridge.toggleDocSection('navigation')" style="display: flex; align-items: center; justify-content: space-between; padding: 0.5rem; cursor: pointer; border-radius: 4px; background: var(--color-surface-3); transition: background 0.2s;">
+                                <span class="font-medium" style="color: var(--color-primary);">Navigation</span>
+                                <svg id="doc-arrow-navigation" style="width: 16px; height: 16px; transition: transform 0.2s; color: var(--color-primary); transform: rotate(-90deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <ul id="doc-section-navigation" style="list-style: none; padding-left: 1rem; display: none; gap: 0.25rem; margin-top: 0.5rem;">
+                                <li><a href="#doc-kbas" style="color: var(--color-primary); text-decoration: none;">Manage KBAs</a></li>
+                                <li><a href="#doc-remaps" style="color: var(--color-primary); text-decoration: none;">Manage Remaps</a></li>
+                                <li><a href="#doc-manage-palsearch" style="color: var(--color-primary); text-decoration: none;">PALSearch</a></li>
+                                <li><a href="#doc-stats" style="color: var(--color-primary); text-decoration: none;">Statistics</a></li>
+                                <li><a href="#doc-tools" style="color: var(--color-primary); text-decoration: none;">Tools</a></li>
+                                <li><a href="#doc-settings" style="color: var(--color-primary); text-decoration: none;">Settings</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Advanced Features -->
+                        <div>
+                            <div class="doc-section-header" onclick="bridge.toggleDocSection('advanced')" style="display: flex; align-items: center; justify-content: space-between; padding: 0.5rem; cursor: pointer; border-radius: 4px; background: var(--color-surface-3); transition: background 0.2s;">
+                                <span class="font-medium" style="color: var(--color-primary);">Advanced Features</span>
+                                <svg id="doc-arrow-advanced" style="width: 16px; height: 16px; transition: transform 0.2s; color: var(--color-primary); transform: rotate(-90deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <ul id="doc-section-advanced" style="list-style: none; padding-left: 1rem; display: none; gap: 0.25rem; margin-top: 0.5rem;">
+                                <li><a href="#doc-palsearch" style="color: var(--color-primary); text-decoration: none;">PALSearch</a></li>
+                                <li><a href="#doc-pal" style="color: var(--color-primary); text-decoration: none;">Manage P.A.L.</a></li>
+                                <li><a href="#doc-radial-menu" style="color: var(--color-primary); text-decoration: none;">Client Hub</a></li>
+                                <li><a href="#doc-quickshare" style="color: var(--color-primary); text-decoration: none;">Quick Share</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Resources -->
+                        <div>
+                            <div class="doc-section-header" onclick="bridge.toggleDocSection('resources')" style="display: flex; align-items: center; justify-content: space-between; padding: 0.5rem; cursor: pointer; border-radius: 4px; background: var(--color-surface-3); transition: background 0.2s;">
+                                <span class="font-medium" style="color: var(--color-primary);">Resources</span>
+                                <svg id="doc-arrow-resources" style="width: 16px; height: 16px; transition: transform 0.2s; color: var(--color-primary); transform: rotate(-90deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <ul id="doc-section-resources" style="list-style: none; padding-left: 1rem; display: none; gap: 0.25rem; margin-top: 0.5rem;">
+                                <li><a href="#doc-shortcuts" style="color: var(--color-primary); text-decoration: none;">Shortcuts</a></li>
+                                <li><a href="#doc-tips" style="color: var(--color-primary); text-decoration: none;">Tips & Best Practices</a></li>
+                                <li><a href="#doc-feedback" style="color: var(--color-primary); text-decoration: none;">Feedback</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documentation Content -->
+                <div style="display: grid; gap: 2rem;">
+                    <!-- Introduction -->
+                    <section id="doc-intro">
+                        <h3 class="font-medium text-lg mb-3">What is PENPal?</h3>
+                        <p class="text-muted mb-3">
+                            PENPal is a powerful productivity tool that enhances your workflow through text expansion (KBAs), keyboard remapping, and quick-launch capabilities (PALSearch). It runs quietly in the background, ready to boost your efficiency whenever you need it.
+                        </p>
+                    </section>
+
+                    <!-- Getting Started -->
+                    <section id="doc-getting-started">
+                        <h3 class="font-medium text-lg mb-3">Getting Started</h3>
+                        <p class="text-muted mb-2"><strong>Opening PENPal:</strong> Press <code>CapsLock + P</code> to show or hide the PENPal window at any time.</p>
+                        <p class="text-muted mb-2"><strong>Navigation:</strong> Use the sidebar on the left to switch between KBAs, Remaps, PALSearch, Stats, Tools, Settings, and Help tabs.</p>
+                        <p class="text-muted mb-3"><strong>Quick Actions:</strong> Use <code>CapsLock + A</code> to quickly add a new KBA, or <code>CapsLock + R</code> to add a new Remap without opening the main window.</p>
+                    </section>
+
+                    <!-- KBAs -->
+                    <section id="doc-kbas">
+                        <h3 class="font-medium text-lg mb-3">Manage KBAs</h3>
+                        <p class="text-muted mb-3">
+                            KBAs are text shortcuts that automatically expand into longer text when you type them. They're perfect for frequently used phrases, email templates, code snippets, or any text you type repeatedly.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Creating a KBA:</p>
+                            <ol class="text-muted" style="margin-left: 1.5rem;">
+                                <li>Go to the KBAs tab</li>
+                                <li>Click "Add KBA" or press <code>CapsLock + A</code></li>
+                                <li>Enter your trigger (e.g., <code>;email</code>)</li>
+                                <li>Enter your replacement text</li>
+                                <li>Click Save</li>
+                            </ol>
+                        </div>
+                        <p class="text-muted mb-2"><strong>Trigger Format:</strong> Triggers typically start with a semicolon (e.g., <code>;addr</code>, <code>;phone</code>) to avoid accidental expansions.</p>
+                        <p class="text-muted mb-2"><strong>Using KBAs:</strong> Simply type your trigger anywhere—in emails, documents, browsers, etc.—and it will automatically expand to your replacement text.</p>
+                        <p class="text-muted mb-3"><strong>Managing KBAs:</strong> Click any KBA in the list to edit it. Use the search box to filter your KBAs. Click the delete button to remove a KBA.</p>
+                    </section>
+
+                    <!-- Remaps -->
+                    <section id="doc-remaps">
+                        <h3 class="font-medium text-lg mb-3">Manage Remaps</h3>
+                        <p class="text-muted mb-3">
+                            Remaps allow you to reassign keyboard shortcuts to different actions. You can remap keys to send different keystrokes, open applications, or open URLs.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Creating a Remap:</p>
+                            <ol class="text-muted" style="margin-left: 1.5rem;">
+                                <li>Go to the Remaps tab</li>
+                                <li>Click "Add Remap" or press <code>CapsLock + R</code></li>
+                                <li>Give your remap a name</li>
+                                <li>Choose an action type (Keyboard/Mouse Shortcut, Open/Focus Application, or Open URL)</li>
+                                <li>Click "Record Input" for the Trigger Chord and press your desired key combination</li>
+                                <li>Configure your action (record output keys, select an app, or enter a URL)</li>
+                                <li>Click Save</li>
+                            </ol>
+                        </div>
+                        <p class="text-muted mb-2"><strong>Action Types:</strong></p>
+                        <ul class="text-muted mb-3" style="margin-left: 1.5rem;">
+                            <li><strong>Keyboard/Mouse Shortcut:</strong> Send a different key combination when you press your trigger</li>
+                            <li><strong>Open/Focus Application:</strong> Launch or switch to an application</li>
+                            <li><strong>Open URL:</strong> Open a website in your default browser</li>
+                        </ul>
+                        <p class="text-muted mb-3"><strong>Managing Remaps:</strong> Toggle remaps on/off using the checkbox. Click to edit or delete them. Use the search to filter your remaps.</p>
+                    </section>
+
+                    <!-- Manage PALSearch -->
+                    <section id="doc-manage-palsearch">
+                        <h3 class="font-medium text-lg mb-3">Manage PALSearch</h3>
+                        <p class="text-muted mb-3">
+                            The Manage <a href="#doc-palsearch" style="color: var(--color-primary); text-decoration: none;">PALSearch</a> tab allows you to create and organize items that appear in your quick-launch interface. Add applications, jumpwords, URLs, and custom actions to build your personalized command center.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Adding Items:</p>
+                            <ol class="text-muted" style="margin-left: 1.5rem;">
+                                <li>Go to the Manage PALSearch tab</li>
+                                <li>Click "Add PAL Item"</li>
+                                <li>Choose a type (Jumpword, URL, or Application)</li>
+                                <li>Configure the item details and name</li>
+                                <li>Click Save</li>
+                            </ol>
+                        </div>
+                        <p class="text-muted mb-3"><strong>Managing Items:</strong> Click any item to edit it, use the search box to filter, and click delete to remove items you no longer need.</p>
+                    </section>
+
+                    <!-- Manage P.A.L. -->
+                    <section id="doc-pal">
+                        <h3 class="font-medium text-lg mb-3">Manage P.A.L.</h3>
+                        <p class="text-muted mb-3">
+                            The Manage P.A.L. tab allows you to create custom automation items that can launch applications, open URLs, or insert predefined text snippets. They're designed to give you quick access to frequently used resources and workflows.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Creating a PAL Action:</p>
+                            <ol class="text-muted" style="margin-left: 1.5rem;">
+                                <li>Go to the PAL tab</li>
+                                <li>Click "Add PAL Item"</li>
+                                <li>Choose a type (Jumpword, URL, or Application)</li>
+                                <li>Configure the action details</li>
+                                <li>Click Save</li>
+                            </ol>
+                        </div>
+                        <p class="text-muted mb-2"><strong>PAL Types:</strong></p>
+                        <ul class="text-muted mb-3" style="margin-left: 1.5rem;">
+                            <li><strong>Jumpwords:</strong> Go directly to a jumpword of your choosing from PALSearch</li>
+                            <li><strong>URLs:</strong> Open websites in a new tabin your default browser</li>
+                            <li><strong>Applications:</strong> Launch or bring to focus an installed application</li>
+                        </ul>
+                        <p class="text-muted mb-3"><strong>Managing PAL Actions:</strong> Click to edit or delete them. Use the search box to filter your PAL items.</p>
+                    </section>
+
+                    <!-- PALSearch -->
+                    <section id="doc-palsearch">
+                        <h3 class="font-medium text-lg mb-3">PALSearch</h3>
+                        <p class="text-muted mb-3">
+                            PALSearch is a quick-launch interface that gives you instant access to applications, jumpwords (text snippets), URLs, and <a href="#doc-pal" style="color: var(--color-primary); text-decoration: none;">PAL actions</a>. It's your command center for fast navigation.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Using PALSearch:</p>
+                            <ol class="text-muted" style="margin-left: 1.5rem;">
+                                <li>Press <code>CapsLock + Space</code> to open PALSearch</li>
+                                <li>Start typing to search for items</li>
+                                <li>Use <code>↑</code> and <code>↓</code> arrow keys to navigate results</li>
+                                <li>Press <code>Enter</code> to activate the selected item</li>
+                                <li>Press <code>Escape</code> to close PALSearch</li>
+                            </ol>
+                        </div>
+                        <p class="text-muted mb-2"><strong>Item Types:</strong></p>
+                        <ul class="text-muted mb-3" style="margin-left: 1.5rem;">
+                            <li><strong>Applications:</strong> Launch or focus installed applications</li>
+                            <li><strong>Jumpwords:</strong> Insert predefined text snippets</li>
+                            <li><strong>URLs:</strong> Open websites in your browser</li>
+                            <li><strong>PAL Actions:</strong> Run custom scripts and automations</li>
+                        </ul>
+                        <p class="text-muted mb-3"><strong>Managing PALSearch Items:</strong> Go to the <a href="#doc-manage-palsearch" style="color: var(--color-primary); text-decoration: none;">Manage PALSearch</a> tab to add, edit, or remove items. Each item has a name, type, and associated action.</p>
+                    </section>
+
+                    <!-- Client Hub -->
+                    <section id="doc-radial-menu">
+                        <h3 class="font-medium text-lg mb-3">Client Hub</h3>
+                        <p class="text-muted mb-3">
+                            The Client Hub is an intelligent 8-slot radial interface designed to streamline client information management. It automatically recognizes and routes client data patterns to dedicated slots while providing general clipboard functionality.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Dedicated Client Information Slots (1-6):</p>
+                            <ul class="text-muted mb-2" style="margin-left: 1.5rem;">
+                                <li><strong>Slot 1:</strong> Customer ID (10-digit number)</li>
+                                <li><strong>Slot 2:</strong> Account Number (8-digit number)</li>
+                                <li><strong>Slot 3:</strong> Checking Account Number (12-digit number)</li>
+                                <li><strong>Slot 4:</strong> Debit Card Number (16-digit number)</li>
+                                <li><strong>Slot 5:</strong> E-mail Address</li>
+                                <li><strong>Slot 6:</strong> Interaction ID (16-character alphanumeric)</li>
+                            </ul>
+                        </div>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">General Purpose Slots (7-8):</p>
+                            <ul class="text-muted mb-2" style="margin-left: 1.5rem;">
+                                <li><strong>Slots 7 & 8:</strong> General copy/paste for any content (text, images, formatted text, files)</li>
+                            </ul>
+                        </div>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">How It Works:</p>
+                            <ol class="text-muted mb-2" style="margin-left: 1.5rem;">
+                                <li>When you copy client information, the menu automatically detects patterns and routes them to the appropriate dedicated slot</li>
+                                <li>Copy a block of text containing multiple client fields, and the menu extracts each pattern to its dedicated slot automatically</li>
+                                <li>General content goes to slots 7 and 8 on a rotating basis</li>
+                                <li>Duplicates are automatically prevented—copying the same value again won't create duplicate entries</li>
+                            </ol>
+                        </div>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Activating the Menu:</p>
+                            <ul class="text-muted mb-2" style="margin-left: 1.5rem;">
+                                <li><strong>Right-Click Hold:</strong> Hold right-click for 200ms to open the menu at your cursor</li>
+                                <li><strong>Keyboard:</strong> Press <code>CapsLock + C</code> to toggle the menu on/off</li>
+                            </ul>
+                        </div>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Using the Menu:</p>
+                            <ol class="text-muted" style="margin-left: 1.5rem;">
+                                <li>Activate the menu using right-click hold or <code>CapsLock + C</code></li>
+                                <li>Move your mouse over a segment to see its label and content</li>
+                                <li>Release the right button or left-click to paste that item</li>
+                                <li>Click the center "Client Hub" zone or press <code>Escape</code> to close without pasting</li>
+                            </ol>
+                        </div>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Quick Paste Shortcuts:</p>
+                            <p class="text-muted mb-2">Paste directly from any slot without opening the menu:</p>
+                            <ul class="text-muted mb-2" style="margin-left: 1.5rem;">
+                                <li><code>CapsLock + 1</code> - Paste from Slot 1 (Customer ID)</li>
+                                <li><code>CapsLock + 2</code> - Paste from Slot 2 (Account Number)</li>
+                                <li><code>CapsLock + 3</code> - Paste from Slot 3 (Checking Account)</li>
+                                <li><code>CapsLock + 4</code> - Paste from Slot 4 (Debit Card)</li>
+                                <li><code>CapsLock + 5</code> - Paste from Slot 5 (E-mail Address)</li>
+                                <li><code>CapsLock + 6</code> - Paste from Slot 6 (Interaction ID)</li>
+                                <li><code>CapsLock + 7</code> - Paste from Slot 7 (Copy Slot 1)</li>
+                                <li><code>CapsLock + 8</code> - Paste from Slot 8 (Copy Slot 2)</li>
+                            </ul>
+                        </div>
+                        <p class="text-muted mb-3"><strong>Smart Features:</strong> The Client Hub automatically captures clipboard changes, intelligently routes client data to dedicated slots, removes duplicates, limits items to 500KB, and persists your data across sessions. Enable or disable this feature from the <a href="#doc-tools" style="color: var(--color-primary); text-decoration: none;">Tools</a> tab under Advanced Features.</p>
+                    </section>
+
+                    <!-- Quick Share -->
+                    <section id="doc-quickshare">
+                        <h3 class="font-medium text-lg mb-3">Quick Share</h3>
+                        <p class="text-muted mb-3">
+                            Quick Share is a powerful feature that allows you to instantly share text, files, or clipboard content with others through a simple hotkey. It streamlines the process of sharing information by eliminating multiple steps and saving valuable time.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">How to Use Quick Share:</p>
+                            <ol class="text-muted" style="margin-left: 1.5rem;">
+                                <li>Copy or select the content you want to share</li>
+                                <li>Press your Quick Share hotkey (configurable in Settings)</li>
+                                <li>Choose your sharing method from the menu</li>
+                                <li>Content is automatically shared or prepared for sharing</li>
+                            </ol>
+                        </div>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Quick Share Benefits:</p>
+                            <ul class="text-muted mb-2" style="margin-left: 1.5rem;">
+                                <li><strong>Time Savings:</strong> Share content in seconds instead of switching between apps</li>
+                                <li><strong>Flexibility:</strong> Works with text, files, links, and clipboard content</li>
+                                <li><strong>One-Click Action:</strong> No need to open email clients or messaging apps manually</li>
+                                <li><strong>Clipboard History:</strong> Quick Share tracks recent shares for easy reference</li>
+                            </ul>
+                        </div>
+                        <p class="text-muted mb-3"><strong>Configuration:</strong> You can customize Quick Share behavior and hotkeys in the <a href="#doc-settings" style="color: var(--color-primary); text-decoration: none;">Settings</a> tab. Choose which sharing methods appear in your Quick Share menu and set your preferred keyboard shortcuts.</p>
+                        <p class="text-muted mb-2"><strong>Tip:</strong> Quick Share is perfect for frequently sharing client information, code snippets, documentation links, or any content you regularly distribute to colleagues or clients.</p>
+                    </section>
+
+                    <!-- Statistics -->
+                    <section id="doc-stats">
+                        <h3 class="font-medium text-lg mb-3">Statistics</h3>
+                        <p class="text-muted mb-3">
+                            The Statistics tab provides insights into your PENPal usage, helping you understand which shortcuts and automations you rely on most and how effectively they're improving your workflow.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Available Statistics Data</p>
+                            <ul class="text-muted mb-2" style="margin-left: 1.5rem;">
+                                <li><strong>Usage:</strong> See the usage across all three categories - KBAs, Remaps, and PAL Actions</li>
+                                <li><strong>Time Saved Estimate:</strong> See a breakdown of how much time you're saving by using PENPal</li>
+                                <li><strong>KBA insights:</strong> See KBA data to understand which ones you use most, which ones are most effective, and which ones are most inefficient</li>
+                                <li><strong>Time Range:</strong> Filter stats by day, week, month, or custom range</li>
+                                <li><strong>Personal Data:</strong> See your personal productivity stats for a better understanding of your own productivity</li>
+                            </ul>
+                        </div>
+                        <p class="text-muted mb-3"><strong>Using Statistics:</strong> Review your usage patterns to identify your most valuable shortcuts and optimize your PENPal setup for maximum productivity.</p>
+                    </section>
+
+                    <!-- Tools -->
+                    <section id="doc-tools">
+                        <h3 class="font-medium text-lg mb-3">Tools</h3>
+                        <p class="text-muted mb-3">
+                            The Tools tab provides powerful utilities to maintain and optimize your PENPal setup, including data export, cleanup operations, and advanced management features.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Available Tools:</p>
+                            <ul class="text-muted mb-2" style="margin-left: 1.5rem;">
+                                <li><strong>Export to AHK:</strong> Generate AutoHotkey scripts from your KBAs and Remaps</li>
+                                <li><strong>Standardize KBAs:</strong> Ensure your KBAs are properly formatted to work flawlessly</li>
+                                <li><strong>Find Duplicates:</strong> Identify and resolve duplicate KBA triggers</li>
+                                <li><strong>Find and Replace:</strong> Find and replace text in your KBAs to keep them all up to date</li>
+                            </ul>
+                        </div>
+                        <p class="text-muted mb-3"><strong>Maintenance:</strong> Use these tools to keep your PENPal configuration clean, efficient, and free of duplicates or inconsistencies as well as enable powerful features.</p>
+                    </section>
+
+                    <!-- Settings -->
+                    <section id="doc-settings">
+                        <h3 class="font-medium text-lg mb-3">Settings</h3>
+                        <p class="text-muted mb-3">
+                            The Settings tab allows you to customize PENPal's behavior, appearance, and feature set to match your workflow preferences.
+                        </p>
+                        <div class="card mb-3" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">Configuration Options:</p>
+                            <ul class="text-muted mb-2" style="margin-left: 1.5rem;">
+                                <li><strong>Theme:</strong> Choose from multiple visual themes (Schwab Pro, Aurora, Minimalist - Light, Minimalist - Dark)</li>
+                                <li><strong>Keyboard Shortcuts:</strong> Enable or disable various PENPal Shortcuts</li>
+                                <li><strong>Startup:</strong> Configure automatic launch with Windows</li>
+                            </ul>
+                        </div>
+                        <p class="text-muted mb-3"><strong>Customization:</strong> Adjust these settings to create a PENPal experience that suits you.</p>
+                    </section>
+
+                    <!-- Shortcuts -->
+                    <section id="doc-shortcuts">
+                        <h3 class="font-medium text-lg mb-3">Shortcuts</h3>
+                        <div class="card" style="background: var(--color-surface-2); padding: 1rem;">
+                            <ul class="text-muted" style="list-style: none; padding: 0; display: grid; gap: 0.5rem;">
+                                <li><code>CapsLock + Space</code> - Open PALSearch</li>
+                                <li><code>CapsLock + P</code> - Show/Hide PENPal window</li>
+                                <li><code>CapsLock + A</code> - Quick Add KBA</li>
+                                <li><code>CapsLock + R</code> - Quick Add Remap</li>
+                                <li><code>CapsLock + C</code> - Toggle Client Hub</li>
+                                <li><code>CapsLock + T</code> - Cycle through themes</li>
+                                <li><code>CapsLock + 1-8</code> - Paste directly from Client Hub slots 1-8</li>
+                                <li><code>Right-Click Hold (200ms)</code> - Open Client Hub</li>
+                            </ul>
+                        </div>
+                        <p class="text-muted mt-3">
+                            <em>Note: Most shortcuts can be enabled or disabled in the <a href="#doc-settings" style="color: var(--color-primary); text-decoration: none;">Settings</a> tab under "Features".</em>
+                        </p>
+                    </section>
+
+                    <!-- Tips -->
+                    <section id="doc-tips">
+                        <h3 class="font-medium text-lg mb-3">Tips & Best Practices</h3>
+                        <ul class="text-muted" style="margin-left: 1.5rem; display: grid; gap: 0.75rem;">
+                            <li><strong>Organize with prefixes:</strong> Use consistent prefixes for your KBA triggers (e.g., <code>;email-</code>, <code>;code-</code>) to keep them organized and easy to search.</li>
+                            <li><strong>Test your remaps:</strong> After creating a remap, test it in a safe environment to ensure it works as expected before relying on it.</li>
+                            <li><strong>Use PALSearch for speed:</strong> Add your most-used applications and URLs to PALSearch for instant access without touching your mouse.</li>
+                            <li><strong>Back up your data:</strong> Regularly export your <a href="#doc-kbas" style="color: var(--color-primary); text-decoration: none;">KBAs</a> and <a href="#doc-remaps" style="color: var(--color-primary); text-decoration: none;">remaps</a> from the <a href="#doc-tools" style="color: var(--color-primary); text-decoration: none;">Tools</a> tab to create backups.</li>
+                            <li><strong>Explore the Stats tab:</strong> Check your usage <a href="#doc-stats" style="color: var(--color-primary); text-decoration: none;">statistics</a> to see which KBAs and remaps you use most often.</li>
+                        </ul>
+                    </section>
+
+                    <!-- Feedback -->
+                    <section id="doc-feedback">
+                        <h3 class="font-medium text-lg mb-3">Feedback</h3>
+                        <p class="text-muted mb-3">
+                            Your feedback helps make PENPal better! Whether you've found a bug, have a suggestion for improvement, or want to request a new feature, I'd love to hear from you.
+                        </p>
+                        <div class="card" style="background: var(--color-surface-2); padding: 1rem;">
+                            <p class="font-medium mb-2">How to Provide Feedback:</p>
+                            <ol class="text-muted mb-3" style="margin-left: 1.5rem;">
+                                <li>Click the <strong>Help</strong> icon in the sidebar</li>
+                                <li>Choose from:
+                                    <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                                        <li><strong>Report a Bug</strong> - Let me know about issues you encounter</li>
+                                        <li><strong>Give Feedback</strong> - Share your thoughts and suggestions</li>
+                                        <li><strong>Request a Feature</strong> - Tell me about features you'd like to see</li>
+                                    </ul>
+                                </li>
+                                <li>Fill out the form and click "Send via Outlook"</li>
+                            </ol>
+                            <p class="text-muted mb-0">
+                                <strong>Note:</strong> For bug reports, please include your log file to help with troubleshooting. The system will guide you through this process.
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            
+            <!-- Sticky Close Button -->
+            <div style="position: sticky; bottom: 0; right: 0; padding: 1rem; background: var(--color-surface-1); border-top: 1px solid var(--color-border); display: flex; justify-content: flex-end; z-index: 10;">
+                <button type="button" class="btn btn-primary" id="documentation-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Request Modal -->
+    <div id="modal-support" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="support-title">
+            <div class="modal-header">
+                <h2 id="support-title" class="text-lg font-medium"></h2>
+            </div>
+            <div class="modal-body">
+                <div class="mb-4">
+                    <p class="text-muted mb-2" id="support-description"></p>
+                    <p class="text-sm" style="color: var(--color-primary); font-weight: 500;">
+                        This will be sent to Will Womack at Schwab (will.womack@schwab.com)
+                    </p>
+                </div>
+
+
+                <!-- Message textarea -->
+                <div class="form-group mb-4">
+                    <label for="support-message" class="font-medium mb-2">Your Message</label>
+                    <textarea id="support-message" class="textarea-field" rows="12" placeholder="Enter your message here..." style="font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;"></textarea>
+                </div>
+
+                <div class="modal-actions" style="display: flex; justify-content: space-between; align-items: center;">
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        <input type="checkbox" id="support-response-checkbox" style="cursor: pointer;">
+                        <span>Response requested?</span>
+                    </label>
+                    <div style="display: flex; gap: var(--space-3);">
+                        <button type="button" class="btn" id="support-cancel">Cancel</button>
+                        <button type="button" class="btn btn-primary" id="support-submit">Send via Outlook</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Log File Copy Modal -->
+    <div id="modal-log-copy" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="log-copy-title" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="log-copy-title" class="text-lg font-medium">Attach Log File to Bug Report</h2>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-4">
+                    Choose how you'd like to access your log file to attach to the bug report:
+                </p>
+                
+                <div class="form-group mb-4">
+                    <label class="font-medium mb-2">Log File Path</label>
+                    <input type="text" id="log-file-path" readonly class="input-field" style="font-family: 'Consolas', 'Courier New', monospace; font-size: 0.85rem; cursor: text;">
+                </div>
+
+                <div style="display: flex; gap: var(--space-3); margin-bottom: var(--space-4);">
+                    <button type="button" class="btn btn-secondary" id="log-show-explorer" style="flex: 1;">
+                        <span style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                            <span>📁</span>
+                            <span>Show in Explorer</span>
+                        </span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="log-copy-desktop" style="flex: 1;">
+                        <span style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                            <span>📋</span>
+                            <span>Copy to Desktop</span>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-primary" id="log-copy-continue">Continue to Email</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Icon Handler Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Profile icon animation handler - triggers on nav item click
+            const profileNavItem = document.getElementById('profile-nav-item');
+            const profileIcon = document.getElementById('profile-icon');
+            if (profileNavItem && profileIcon) {
+                profileNavItem.addEventListener('click', function(e) {
+                    if (profileIcon.classList.contains('animate')) {
+                        return; // Animation already running
+                    }
+                    profileIcon.classList.add('animate');
+                    
+                    // Remove class after animation completes (2s duration)
+                    setTimeout(() => {
+                        profileIcon.classList.remove('animate');
+                    }, 2000);
+                });
+            }
+            
+            const aboutNavItem = document.querySelector('.nav-item[data-route="about"]');
+            
+            if (!aboutNavItem) return;
+
+            // Define original (static) states for all animated elements
+            const originalStates = {
+                dot: { cx: '50', cy: '35', r: '5' },
+                body: { x: '47', y: '50', width: '6', height: '25', rx: '2' }
+            };
+
+            // Function to reset all elements to their original (static) state
+            function resetIconState() {
+                const dot = document.getElementById('i-dot');
+                const body = document.getElementById('i-body');
+                
+                if (dot) {
+                    dot.setAttribute('cx', originalStates.dot.cx);
+                    dot.setAttribute('cy', originalStates.dot.cy);
+                    dot.setAttribute('r', originalStates.dot.r);
+                }
+
+                if (body) {
+                    body.setAttribute('x', originalStates.body.x);
+                    body.setAttribute('y', originalStates.body.y);
+                    body.setAttribute('width', originalStates.body.width);
+                    body.setAttribute('height', originalStates.body.height);
+                    body.setAttribute('rx', originalStates.body.rx);
+                }
+            }
+
+            // Set initial state on load
+            resetIconState();
+
+            // Get references to all individual animation elements
+            const anims = {
+                dotFollowSquish: document.getElementById('dotFollowSquish'),
+                bodySquishHeight: document.getElementById('bodySquishHeight'),
+                bodySquishY: document.getElementById('bodySquishY'),
+                bodySquishWidth: document.getElementById('bodySquishWidth'),
+                bodySquishX: document.getElementById('bodySquishX'),
+                bodySquishRx: document.getElementById('bodySquishRx')
+            };
+
+            // Store the animation trigger function in a global location so ui-controls.js can call it
+            window.triggerAboutAnimation = function() {
+                // Reset all elements to their original static state
+                resetIconState();
+
+                // Small delay to ensure reset completes before starting animation
+                requestAnimationFrame(function() {
+                    // Begin the first set of animations for the squish phase
+                    if (anims.dotFollowSquish) anims.dotFollowSquish.beginElement();
+                    if (anims.bodySquishHeight) anims.bodySquishHeight.beginElement();
+                    if (anims.bodySquishY) anims.bodySquishY.beginElement();
+                    if (anims.bodySquishWidth) anims.bodySquishWidth.beginElement();
+                    if (anims.bodySquishX) anims.bodySquishX.beginElement();
+                    if (anims.bodySquishRx) anims.bodySquishRx.beginElement();
+                });
+            };
+        });
+    </script>
+
+    <!-- Find & Replace Modal -->
+    <div id="modal-find-replace" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="find-replace-title">
+            <div class="modal-header">
+                <h2 id="find-replace-title" class="text-lg font-medium">Find & Replace in KBAs</h2>
+            </div>
+            <div class="modal-body">
+                <p class="text-sm text-muted mb-4">Search and replace text in KBA triggers and replacement text. This will update all matching KBAs.</p>
+                
+                <div class="form-group mb-4">
+                    <label for="find-text" class="form-label">Find</label>
+                    <input 
+                        type="text" 
+                        id="find-text" 
+                        class="input-field" 
+                        placeholder="Enter text to find..."
+                        autocomplete="off"
+                    />
+                    <p class="text-xs text-muted mt-1">Search will find exact matches, even within words</p>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="replace-text" class="form-label">Replace with</label>
+                    <input 
+                        type="text" 
+                        id="replace-text" 
+                        class="input-field" 
+                        placeholder="Enter replacement text..."
+                        autocomplete="off"
+                    />
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" id="find-replace-case-sensitive" />
+                        <span class="text-sm">Case sensitive</span>
+                    </label>
+                </div>
+
+                <div id="find-replace-preview" class="card mb-4" style="display: none; max-height: 300px; overflow-y: auto;">
+                    <h3 class="text-sm font-medium mb-2">Preview Changes</h3>
+                    <div id="find-replace-results"></div>
+                </div>
+
+                <div id="find-replace-status" class="text-sm mb-4"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="find-replace-cancel">Cancel</button>
+                    <button type="button" class="btn btn-secondary" id="find-replace-preview-btn">Preview</button>
+                    <button type="button" class="btn btn-primary" id="find-replace-confirm" disabled>Replace All</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Editor Modal -->
+    <div id="modal-photo-editor" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="photo-editor-title">
+            <div class="modal-header">
+                <h2 id="photo-editor-title" class="text-lg font-medium">Adjust Profile Photo</h2>
+            </div>
+            <div class="modal-body">
+                <p class="text-sm text-muted mb-4">Drag to reposition and use the slider to zoom your photo.</p>
+                
+                <div style="position: relative; width: 300px; height: 300px; margin: 0 auto var(--space-4); border: 2px solid var(--color-border); border-radius: 50%; overflow: hidden; background: var(--color-surface-3); cursor: move;">
+                    <img id="photo-editor-preview" src="" alt="Preview" style="position: absolute; width: 100%; height: auto; cursor: move; user-select: none;">
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label for="photo-zoom-slider">Zoom</label>
+                    <input type="range" id="photo-zoom-slider" min="100" max="300" value="100" step="1" style="width: 100%; accent-color: var(--color-primary);">
+                    <div class="flex justify-between text-xs text-muted mt-1">
+                        <span>100%</span>
+                        <span>300%</span>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="photo-editor-cancel">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="photo-editor-apply">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Changelog Modal (What's New) -->
+    <div id="modal-changelog" class="overlay hidden" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="changelog-title">
+            <div class="modal-header">
+                <h2 id="changelog-title" class="text-lg font-medium">What's New</h2>
+                <button type="button" class="modal-close" aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="changelog-content" class="changelog-content">
+                    <!-- Changelog content will be populated here -->
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-primary" id="changelog-close">Got it!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/rpc.js"></script>
+    <!-- Table diffing helper -->
+    <script src="js/lib/table.js"></script>
+    <!-- Table enhancements: multi-select & context menus -->
+    <script src="js/table-enhancements.js"></script>
+    <!-- Bridge feature modules -->
+    <script src="js/kba-operations.js"></script>
+    <script src="js/remap-operations.js"></script>
+    <script src="js/stats-operations.js"></script>
+    <script src="js/pal-operations.js"></script>
+    <script src="js/ui-controls.js"></script>
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
+

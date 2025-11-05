@@ -1,0 +1,478 @@
+/*
+ * welcome.css
+ * 
+ * Purpose: Styles, animations, and transitions for the welcome sequence
+ * - Scene transitions (fade-in/fade-out)
+ * - PAL positioning presets (corner/side/center)
+ * - GPU-accelerated transforms for smooth animations
+ * - Responsive layout
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #0b0d11;
+    color: #e6e9ef;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+#welcome-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* Scene transitions - GPU accelerated */
+.scene-container {
+    opacity: 0;
+    transform: translateZ(0); /* Force GPU acceleration */
+    transition: opacity 300ms ease-in-out;
+    will-change: opacity;
+    backface-visibility: hidden; /* GPU optimization */
+    perspective: 1000px; /* Enable 3D rendering context */
+}
+
+.scene-container.fade-in {
+    opacity: 1;
+}
+
+.scene-container.fade-out {
+    opacity: 0;
+}
+
+/* Progress indicator */
+.scene-progress {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    color: #9aa5ce;
+    font-size: 14px;
+    z-index: 2000;
+    background: rgba(11, 13, 17, 0.8);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(122, 162, 247, 0.3);
+    opacity: 0;
+    transition: opacity 300ms ease-in-out;
+}
+
+.scene-progress.visible {
+    opacity: 1;
+}
+
+/* Navigation controls - Full width layout */
+.scene-nav {
+    position: fixed;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 300ms ease-in-out;
+}
+
+.scene-nav.visible {
+    opacity: 1;
+}
+
+.nav-btn {
+    padding: 12px 24px;
+    background: #7aa2f7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(122, 162, 247, 0.3);
+}
+
+.nav-btn:hover {
+    background: #5a82d7;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(122, 162, 247, 0.4);
+}
+
+.nav-btn:active {
+    transform: translateY(0);
+}
+
+.nav-btn.secondary {
+    background: transparent;
+    color: #9aa5ce;
+    border: 1px solid #9aa5ce;
+    box-shadow: none;
+}
+
+.nav-btn.secondary:hover {
+    background: rgba(154, 165, 206, 0.1);
+    border-color: #7aa2f7;
+    color: #7aa2f7;
+}
+
+/* Loading indicator */
+.loading-indicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3000;
+    opacity: 0;
+    transition: opacity 200ms ease-in-out;
+    pointer-events: none;
+}
+
+.loading-indicator.visible {
+    opacity: 1;
+}
+
+.loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(122, 162, 247, 0.2);
+    border-top-color: #7aa2f7;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Scene content animations - GPU accelerated */
+.scene-content {
+    animation: slideInUp 400ms ease-out;
+    transform: translateZ(0); /* GPU acceleration */
+    will-change: transform, opacity;
+    padding: 0;
+}
+
+/* Dark themed scrollbar for Scene 13 */
+.scene-content::-webkit-scrollbar {
+    width: 12px;
+}
+
+.scene-content::-webkit-scrollbar-track {
+    background: rgba(11, 13, 17, 0.5);
+    border-radius: 6px;
+}
+
+.scene-content::-webkit-scrollbar-thumb {
+    background: rgba(122, 162, 247, 0.4);
+    border-radius: 6px;
+}
+
+.scene-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(122, 162, 247, 0.6);
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Benefit/card animations - GPU accelerated */
+.benefit-card,
+.shortcut-card {
+    opacity: 0;
+    animation: fadeInScale 400ms ease-out forwards;
+    transform: translateZ(0); /* GPU acceleration */
+    will-change: transform, opacity;
+}
+
+.benefit-card:nth-child(1) { animation-delay: 0.5s; }
+.benefit-card:nth-child(2) { animation-delay: 1.5s; }
+.benefit-card:nth-child(3) { animation-delay: 2.5s; }
+.benefit-card:nth-child(4) { animation-delay: 3.5s; }
+.benefit-card:nth-child(5) { animation-delay: 4.5s; }
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes benefitFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Click hint - REMOVED per user request */
+
+/* Screenshot containers */
+.screenshot-container {
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+    max-width: min(650px, 55vw);
+    max-height: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    animation: fadeInUp 600ms ease-out forwards;
+    animation-delay: 200ms;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.screenshot-container img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+/* Responsive screenshots for smaller screens */
+@media (max-width: 1024px) {
+    .screenshot-container {
+        max-width: 80vw;
+        max-height: 350px;
+    }
+}
+
+/* PALSearch demo visual */
+.palsearch-demo {
+    margin-top: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.palsearch-demo-window {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+    animation: popIn 800ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    max-height: 400px;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* PAL Container and Speech Bubble - Fixed Top Left Layout */
+#pal-container {
+    position: fixed !important;
+    top: 20px !important;
+    left: 20px !important;
+    z-index: 10000 !important;
+    pointer-events: none;
+    display: flex !important;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: calc(100vw - 40px);
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#pal-image {
+    display: block !important;
+    transition: opacity 0.6s ease-in-out;
+    opacity: 1 !important;
+    width: 100px !important;
+    height: 100px !important;
+    flex-shrink: 0;
+    visibility: visible !important;
+}
+
+#pal-speech {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0b0d11;
+    padding: 12px 16px;
+    border-radius: 10px;
+    max-width: min(650px, calc(100vw - 240px));
+    min-width: 250px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: auto;
+    font-size: 15px;
+    line-height: 1.4;
+    white-space: normal;
+    word-wrap: break-word;
+    margin-top: 5px;
+}
+
+/* Speech bubble tail - points to PAL on the left */
+#pal-speech::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 20px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 10px solid rgba(255, 255, 255, 0.95);
+}
+
+/* Responsive Design - Smaller Screens */
+@media (max-width: 1366px) {
+    #pal-image {
+        width: 110px;
+    }
+    
+    #pal-speech {
+        max-width: min(500px, calc(100vw - 200px));
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+    
+    .scene-content {
+        max-width: min(900px, 85vw);
+    }
+    
+    .screenshot-container {
+        max-width: min(550px, 60vw);
+        max-height: 350px;
+    }
+    
+    .palsearch-demo {
+        max-width: min(400px, 60vw);
+    }
+}
+
+@media (max-width: 1024px) {
+    body {
+        font-size: 15px;
+    }
+    
+    #pal-container {
+        top: 15px;
+        left: 15px;
+        gap: 15px;
+    }
+    
+    #pal-image {
+        width: 100px;
+    }
+    
+    #pal-speech {
+        max-width: min(450px, calc(100vw - 180px));
+        font-size: 14px;
+        padding: 12px 16px;
+    }
+    
+    .scene-content {
+        max-width: 90vw;
+    }
+    
+    .scene-nav {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .nav-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .scene-progress {
+        top: 15px;
+        right: 15px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    
+    #pal-container {
+        top: 10px;
+        left: 10px;
+        gap: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    #pal-image {
+        width: 90px;
+    }
+    
+    #pal-speech {
+        max-width: calc(100vw - 40px);
+        min-width: 200px;
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+    
+    #pal-speech::before {
+        left: 20px;
+        top: -10px;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid rgba(255, 255, 255, 0.95);
+        border-top: none;
+    }
+    
+    .scene-content {
+        max-width: calc(100vw - 20px);
+    }
+    
+    .benefit-card,
+    .shortcut-card {
+        font-size: 12px;
+    }
+    
+    .nav-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}

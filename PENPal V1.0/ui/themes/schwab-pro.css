@@ -1,0 +1,222 @@
+[data-theme="schwab-pro"] {
+    /* Palette & text */
+    --color-bg: #f7f9fb;
+    --color-surface-1: #ffffff;
+    --color-surface-2: #f2f7fb;
+    --color-surface-3: #eef4fb;
+    --color-border: #cfdbea;
+    --color-divider: #e6edf5;
+    --primary: #0073cf;
+    --primary-contrast: #ffffff;
+    --secondary: #0d47a1;
+    --success: #10b981;
+    --text: #0f172a;
+    --text-muted: #4b5563;
+    /* Color-* aliases used by components */
+    --color-primary: var(--primary);
+    --color-on-primary: var(--primary-contrast);
+    --color-secondary: var(--secondary);
+    --color-on-secondary: #ffffff;
+    --color-link: var(--primary);
+    --color-link-hover: color-mix(in oklab, var(--primary) 85%, white);
+
+    /* App bar */
+    --appbar-bg: #0073cf;
+    --appbar-border: #005aa3;
+    --appbar-text: #ffffff;
+    --appbar-title-size: var(--font-size-xl);
+
+    /* Inputs */
+    --input-bg: #ffffff;
+    --input-border: var(--color-border);
+    --input-focus-border: #0073cf;
+    --input-placeholder: var(--text-muted);
+    --input-text: #0f172a;
+
+
+    /* Focus / rings / radii / shadows */
+    --ring-color: color-mix(in oklab, var(--primary) 60%, transparent);
+    --shadow-1: 0 1px 2px rgba(15,23,42,.06);
+    --shadow-2: 0 18px 44px rgba(15,23,42,.08);
+    /* Elevation set (used by Tailwind shadow-elev-*) */
+    --shadow-elev-0: none;
+    --shadow-elev-1: 0 1px 2px rgba(15,23,42,.06);
+    --shadow-elev-2: 0 4px 12px rgba(15,23,42,.08);
+    --shadow-elev-3: 0 12px 28px rgba(15,23,42,.12);
+
+    /* Scrollbars */
+    --scroll-track: var(--color-surface-1);
+    --scroll-thumb: var(--color-border);
+
+    /* Buttons — generic */
+    --btn-bg: #ffffff;
+    --btn-text: #0f172a;
+    --btn-border: #c7d6e8;
+    --btn-hover: #f7fbff;
+    --btn-active: #f7fbff;
+    /* Match legacy Schwab rounded corners */
+    --btn-radius: var(--radius-md);
+    --btn-shadow: var(--shadow-elev-0);
+    --btn-disabled-bg: #f2f5fa;
+    --btn-disabled-text: #9aa4b6;
+    --btn-disabled-border: #e3e8f0;
+    /* Surfaces */
+    --card-shadow: var(--shadow-elev-0);
+    --card-bg: var(--color-surface-1);
+    --card-border: var(--color-divider);
+
+    /* Buttons — semantic: add, copy, delete, import, modify, refresh, standardize */
+    --btn-add-bg: #0073cf;
+    --btn-add-text: #ffffff;
+    --btn-add-border: #005aa3;
+    --btn-add-hover: #005aa3;
+    --btn-add-active: #005aa3;
+    --btn-add-glow: 0 6px 18px rgba(0,115,207,.22);
+    --btn-copy-bg: #0073cf;
+    --btn-copy-text: #ffffff;
+    --btn-copy-border: #005aa3;
+    --btn-copy-hover: #005aa3;
+    --btn-copy-active: #005aa3;
+    --btn-copy-glow: 0 6px 18px rgba(0,115,207,.22);
+    --btn-delete-bg: #dc5b5b;
+    --btn-delete-text: #ffffff;
+    --btn-delete-border: #c84c4c;
+    --btn-delete-hover: #c84c4c;
+    --btn-delete-active: #c84c4c;
+    --btn-delete-glow: 0 6px 18px rgba(220,91,91,.22);
+    --btn-import-bg: #e6f1ff;
+    --btn-import-text: #0d3b70;
+    --btn-import-border: #a9c6e6;
+    --btn-import-hover: #d8eaff;
+    --btn-import-active: #d8eaff;
+    --btn-import-glow: 0 6px 18px rgba(15,23,42,.12);
+    --btn-modify-bg: #d97706;
+    --btn-modify-text: #ffffff;
+    --btn-modify-border: #b45309;
+    --btn-modify-hover: #b45309;
+    --btn-modify-active: #b45309;
+    --btn-modify-glow: 0 6px 18px rgba(217,119,6,.22);
+    --btn-refresh-bg: #e6f1ff;
+    --btn-refresh-text: #0d3b70;
+    --btn-refresh-border: #a9c6e6;
+    --btn-refresh-hover: #d8eaff;
+    --btn-refresh-active: #d8eaff;
+    --btn-refresh-glow: 0 6px 18px rgba(15,23,42,.12);
+    --btn-standardize-bg: #0073cf;
+    --btn-standardize-text: #ffffff;
+    --btn-standardize-border: #005aa3;
+    --btn-standardize-hover: #005aa3;
+    --btn-standardize-active: #005aa3;
+    --btn-standardize-glow: 0 6px 18px rgba(0,115,207,.22);
+
+    /* Buttons — ghost variant for subtle actions */
+    --btn-ghost-bg: transparent;
+    --btn-ghost-text: var(--text);
+    --btn-ghost-border: transparent;
+    --btn-ghost-hover: rgba(15,23,42,.06);
+    --btn-ghost-active: rgba(15,23,42,.10);
+
+    /* Sidebar navigation */
+    --sidebar-bg: #f2f7fb;
+    --sidebar-border: #cfdbea;
+    --sidebar-hover-bg: rgba(0,115,207,.08);
+    --sidebar-icon: #667389;
+    --sidebar-icon-hover: #0d3b70;
+    --sidebar-icon-active: #0073cf;
+    --sidebar-icon-bg-active: rgba(0,115,207,.12);
+    --sidebar-kinetic: #0073cf;
+    --sidebar-outline: 0 0 0 1px rgba(0,115,207,.5);
+    --sidebar-click-shift: 2px;
+
+    /* Sidebar icon sizes - using base icon size for consistency */
+
+    /* Sidebar underline accent */
+    --nav-underline-top-offset: 20px;
+
+    /* Window controls focus ring */
+    --wc-ring: 0 0 0 var(--ring-size) var(--ring-color);
+
+    /* Checkbox */
+    --checkbox-bg: #f8fafc;
+    --checkbox-border: #cbd5e1;
+    --checkbox-check: #ffffff;
+    --checkbox-hover-bg: #f1f5f9;
+    --checkbox-checked-bg: #0073cf;
+    --checkbox-checked-border: #0073cf;
+    --checkbox-focus-ring: #0073cf;
+
+    /* Canonical color aliases */
+    --color-text: var(--text);
+    --color-text-muted: var(--text-muted);
+    --color-success: var(--success);
+    --color-on-success: #062016;
+
+    /* Cards, tabs, rows, overlays */
+    --card-bg: var(--color-surface-1);
+    --card-border: var(--color-divider);
+
+    --tab-bg: color-mix(in oklab, var(--color-surface-1) 94%, transparent);
+    --tab-hover: color-mix(in oklab, var(--color-primary) 10%, transparent);
+    --tab-active-bg: color-mix(in oklab, var(--color-primary) 16%, transparent);
+    --tab-indicator: color-mix(in oklab, var(--color-primary) 24%, transparent);
+    --tab-radius: var(--radius-sm);
+    --tab-shadow: var(--shadow-elev-0);
+
+    --row-bg: color-mix(in oklab, var(--color-surface-1) 96%, transparent);
+    --row-hover: color-mix(in oklab, var(--color-primary) 8%, transparent);
+    --row-border: var(--color-border);
+    --row-selected: color-mix(in oklab, var(--color-primary) 18%, transparent);
+
+    --overlay-bg: color-mix(in oklab, black 22%, transparent);
+    /* Deprecated overlay panel tokens removed (use base overlay tokens) */
+
+    /* Tooltip & badge tokens */
+    --tooltip-bg: #0f172a;
+    --tooltip-text: #ffffff;
+    --badge-bg: color-mix(in oklab, var(--color-primary) 16%, transparent);
+    --badge-text: var(--text);
+
+    /* Skeleton shimmer */
+
+    /* Inputs — disabled & subtle states */
+    --input-disabled-bg: #f2f5fa;
+    --input-disabled-text: #9aa4b6;
+    --input-disabled-border: #e3e8f0;
+
+    /* Mix factors & interaction affordances */
+    --fade-hover: 0.10;
+    --fade-press: 0.18;
+
+    /* Selection highlight */
+    --selection-bg: color-mix(in oklab, var(--color-primary) 14%, transparent);
+    --selection-text: var(--text);
+
+    /* Dropdown / Select */
+    --select-bg: var(--input-bg);
+    --select-text: var(--input-text);
+    --select-border: var(--input-border);
+    --select-hover-bg: color-mix(in oklab, var(--input-bg) 92%, var(--color-primary) 8%);
+    --select-active-bg: color-mix(in oklab, var(--input-bg) 88%, var(--color-primary) 12%);
+    --select-icon: #64748B;
+
+    /* Ambient & subtle glass effects */
+    --ambient-bg: radial-gradient(1200px 600px at 20% -10%, rgba(0,115,207,.06), transparent 60%),
+                  radial-gradient(1000px 500px at 120% 10%, rgba(13,71,161,.05), transparent 60%);
+
+    /* App bar polish */
+    --appbar-shadow: var(--shadow-elev-1);
+    --appbar-gradient: linear-gradient(180deg, color-mix(in oklab, #0073cf 98%, white 2%), #0073cf);
+}
+
+/* Match aurora: remove focus/hover ring on hamburger (toggle sidebar) */
+[data-theme="schwab-pro"] .appbar button[aria-label="Toggle sidebar"] {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+[data-theme="schwab-pro"] .appbar button[aria-label="Toggle sidebar"]:hover,
+[data-theme="schwab-pro"] .appbar button[aria-label="Toggle sidebar"]:focus,
+[data-theme="schwab-pro"] .appbar button[aria-label="Toggle sidebar"]:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}

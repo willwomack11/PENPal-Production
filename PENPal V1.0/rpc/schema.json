@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "description": "PENPal RPC API Schema",
+  "methods": {
+    "stats.get": {
+      "description": "Get productivity statistics with optional date range filtering",
+      "args": {
+        "range": {
+          "type": "string",
+          "optional": true,
+          "values": ["today", "week", "month", "all"],
+          "default": "all",
+          "description": "Time range for statistics"
+        }
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "kba_total": {
+            "type": "number",
+            "description": "Total number of enabled KBAs"
+          },
+          "remap_total": {
+            "type": "number",
+            "description": "Total number of enabled Remaps"
+          },
+          "pal_total": {
+            "type": "number",
+            "description": "Total number of enabled PAL items"
+          },
+          "kba_usage_count": {
+            "type": "number",
+            "description": "Number of times KBAs were used in the selected range"
+          },
+          "remap_usage_count": {
+            "type": "number",
+            "description": "Number of times Remaps were triggered in the selected range"
+          },
+          "pal_usage_count": {
+            "type": "number",
+            "description": "Number of times PAL items were launched in the selected range"
+          },
+          "quickshare_count": {
+            "type": "number",
+            "description": "Number of Quick Share operations in the selected range"
+          },
+          "total_chars_saved": {
+            "type": "number",
+            "description": "Total characters saved through KBA text expansion"
+          },
+          "total_time_saved_ms": {
+            "type": "number",
+            "description": "Total time saved in milliseconds across all automation"
+          },
+          "total_time_saved_minutes": {
+            "type": "number",
+            "description": "Total time saved in minutes (rounded)"
+          },
+          "total_time_saved_hours": {
+            "type": "number",
+            "description": "Total time saved in hours (rounded to 2 decimals)"
+          },
+          "top_items": {
+            "type": "array",
+            "description": "Top 5 most productive items by time saved",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Item ID"
+                },
+                "type": {
+                  "type": "string",
+                  "values": ["kba", "remap", "pal", "quickshare"],
+                  "description": "Item type"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Item name or trigger"
+                },
+                "time_saved_ms": {
+                  "type": "number",
+                  "description": "Total time saved by this item in milliseconds"
+                },
+                "usage_count": {
+                  "type": "number",
+                  "description": "Number of times this item was used"
+                }
+              }
+            }
+          },
+          "range": {
+            "type": "string",
+            "description": "The range filter that was applied"
+          }
+        }
+      }
+    }
+  },
+  "events": {
+    "stats.updated": {
+      "description": "Emitted whenever any usage statistics change (KBA used, Remap triggered, etc.)",
+      "data": {}
+    },
+    "kba.used": {
+      "description": "Emitted when a KBA is expanded",
+      "data": {
+        "id": {
+          "type": "string",
+          "description": "ID of the KBA that was used"
+        }
+      }
+    },
+    "remap.used": {
+      "description": "Emitted when a Remap is triggered",
+      "data": {
+        "id": {
+          "type": "string",
+          "description": "ID of the Remap that was triggered"
+        }
+      }
+    }
+  },
+  "error_codes": {
+    "E_DB": "Database unavailable or query failed",
+    "E_ARGS": "Invalid arguments provided",
+    "E_NO_METHOD": "Method not found",
+    "E_PARSE": "JSON parsing failed",
+    "E_HOST": "Host execution error"
+  }
+}
+

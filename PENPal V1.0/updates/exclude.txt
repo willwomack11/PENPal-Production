@@ -1,0 +1,9 @@
+data\
+data\PENPal.db
+data\PENPal.db-shm
+data\PENPal.db-wal
+data\backups\
+*.log
+penpal.log
+penpal.log.old
+

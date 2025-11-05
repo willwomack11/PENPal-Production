@@ -1,0 +1,9 @@
+{
+    "version": "1.0.1",
+    "download_url": "PENPal_v1.0.1.zip",
+    "required": false,
+    "changelog": "## Version 1.0.1 - Test Update\n\n### Changes\n- Removed smiley face from About page Creator section\n- Testing auto-update system\n\n### Notes\nThis is a minimal test update to verify the update system works correctly.",
+    "checksum": "",
+    "release_date": "2025-10-08"
+}
+
